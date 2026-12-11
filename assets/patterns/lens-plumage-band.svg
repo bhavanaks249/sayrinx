@@ -1,0 +1,30 @@
+<svg width="1200" height="480" viewBox="0 0 1200 480" fill="none" xmlns="http://www.w3.org/2000/svg">
+<rect width="1200" height="480" fill="#F5F5F5"/>
+<g id="Pattern">
+<g id="Type=Plumage band" clip-path="url(#clip0_1_2)">
+<path id="Vector" d="M0 0H66.7V480H0V0Z" fill="#131313"/>
+<path id="Vector_2" d="M66.7 0H133.3V480H66.7V0Z" fill="#302D2B"/>
+<path id="Vector_3" d="M133.3 0H200V480H133.3V0Z" fill="#514D49"/>
+<path id="Vector_4" d="M200 0H266.7V480H200V0Z" fill="#756F6A"/>
+<path id="Vector_5" d="M266.7 0H333.3V480H266.7V0Z" fill="#9B958F"/>
+<path id="Vector_6" d="M333.3 0H400V480H333.3V0Z" fill="#BEB7B1"/>
+<path id="Vector_7" d="M400 0H466.7V480H400V0Z" fill="#DED7D1"/>
+<path id="Vector_8" d="M466.7 0H533.3V480H466.7V0Z" fill="#F2EBE5"/>
+<path id="Vector_9" d="M533.3 0H600V480H533.3V0Z" fill="#FFF9F4"/>
+<path id="Vector_10" d="M600 0H666.7V480H600V0Z" fill="#FFE8D5"/>
+<path id="Vector_11" d="M666.7 0H733.3V480H666.7V0Z" fill="#FFD2B0"/>
+<path id="Vector_12" d="M733.3 0H800V480H733.3V0Z" fill="#FFAD75"/>
+<path id="Vector_13" d="M800 0H866.7V480H800V0Z" fill="#F18032"/>
+<path id="Vector_14" d="M866.7 0H933.3V480H866.7V0Z" fill="#D26B2A"/>
+<path id="Vector_15" d="M933.3 0H1000V480H933.3V0Z" fill="#934A1C"/>
+<path id="Vector_16" d="M1000 0H1066.7V480H1000V0Z" fill="#4E270D"/>
+<path id="Vector_17" d="M1066.7 0H1133.3V480H1066.7V0Z" fill="#2E1708"/>
+<path id="Vector_18" d="M1133.3 0H1200V480H1133.3V0Z" fill="#120A04"/>
+</g>
+</g>
+<defs>
+<clipPath id="clip0_1_2">
+<rect width="1200" height="480" fill="white"/>
+</clipPath>
+</defs>
+</svg>

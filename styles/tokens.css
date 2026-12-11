@@ -1,0 +1,165 @@
+/* Sayrinx design tokens. Names follow the Figma variables with "/" → "-" (design/handoff.md). */
+:root {
+  /* Primitives: neutral and primary scales */
+  --n950: #0b0a09; /* dark theme ground only */
+  --n900: #131313;
+  --n850: #1f1d1b; /* dark theme canvas only */
+  --n800: #302d2b;
+  --n700: #514d49;
+  --n600: #756f6a;
+  --n500: #9b958f;
+  --n400: #beb7b1;
+  --n300: #ded7d1;
+  --n200: #f2ebe5;
+  --n100: #fff9f4;
+  --p100: #ffe8d5;
+  --p200: #ffcba4;
+  --p300: #ffad75;
+  --p400: #f18032;
+  --p500: #d26b2a;
+  --p600: #934a1c;
+  --p700: #5c2d10;
+  --p800: #351a09;
+  --p900: #120a04;
+
+  /* Colour: background */
+  --color-bg-canvas: var(--n100);
+  --color-bg-subtle: var(--n200);
+  --color-bg-muted: var(--n300);
+  --color-bg-inverse: var(--n900);
+  --color-bg-inverse-raised: var(--n800);
+  --color-bg-brand: var(--p400);
+  --color-bg-brand-subtle: var(--p100);
+
+  /* Colour: text */
+  --color-text-primary: var(--n900);
+  --color-text-secondary: var(--n700);
+  --color-text-tertiary: var(--n600); /* only on bg-canvas */
+  --color-text-link: var(--p600);
+  --color-text-on-inverse: var(--n100);
+  --color-text-on-inverse-secondary: var(--n400);
+  --color-text-accent-on-inverse: var(--p400);
+
+  /* Colour: actions */
+  --color-action-primary: var(--p400);
+  --color-action-primary-hover: var(--p300);
+  --color-action-primary-pressed: var(--p500);
+  --color-action-on-primary: var(--n900);
+  --color-action-secondary: var(--n900);
+  --color-action-secondary-hover: var(--n800);
+  --color-action-secondary-pressed: var(--n700);
+  --color-action-on-secondary: var(--n100);
+  --color-action-secondary-lip: var(--n700);
+  --color-action-inverse: var(--n100);
+  --color-action-inverse-hover: var(--n200);
+  --color-action-inverse-pressed: var(--n300);
+  --color-action-ghost-hover: var(--n200);
+  --color-action-ghost-pressed: var(--n300);
+  --color-action-disabled: var(--n200);
+  --color-action-primary-lip: var(--p600);
+  --color-action-inverse-lip: var(--n400);
+
+  /* Colour: borders, feedback, overlays */
+  --color-border-subtle: var(--n300);
+  --color-border-strong: var(--n600);
+  --color-border-focus: var(--n900);
+  --color-border-focus-on-inverse: var(--p400);
+  --color-feedback-error: #b3261e;
+  --color-feedback-error-bg: #fce4de;
+  --color-feedback-error-on-inverse: #f28b76;
+  --color-feedback-success: #2f6b3a;
+  --color-feedback-success-bg: #e3efdd;
+  --color-feedback-success-on-inverse: #8fcb8a;
+  --color-overlay-scrim-dark: rgb(19 19 19 / 72%);
+  --color-overlay-scrim-light: rgb(255 249 244 / 88%);
+  --color-overlay-hairline-on-inverse: rgb(255 249 244 / 12%);
+
+  /* Spacing */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-layout-sm: 40px;
+  --space-layout-md: 64px;
+  --space-layout-lg: 104px;
+  --space-layout-xl: 168px;
+  --space-panel-gutter: 16px;
+  --space-notch-gap: 8px;
+
+  /* Radius */
+  --radius-xs: 4px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --radius-xl: 32px;
+  --radius-full: 9999px;
+
+  /* Size */
+  --size-target-min: 44px;
+  --size-control-lg: 52px;
+  --size-control-md: 44px;
+  --size-disc-lg: 40px;
+  --size-disc-md: 32px;
+
+  /* Elevation */
+  --elevation-1: 0 2px 8px rgb(18 10 4 / 8%);
+  --elevation-2: 0 12px 32px rgb(18 10 4 / 12%);
+  --elevation-tile: inset 0 1px 0 rgb(255 249 244 / 16%), 0 6px 12px rgb(19 19 19 / 24%);
+  --elevation-glow: inset 0 1px 0 rgb(255 249 244 / 16%), 0 8px 24px rgb(241 128 50 / 45%);
+
+  /* Motion */
+  --motion-duration-fast: 120ms;
+  --motion-duration-base: 200ms;
+  --motion-duration-slow: 320ms;
+  --motion-duration-expressive: 520ms;
+  --motion-duration-scene: 840ms;
+  --motion-stagger: 80ms;
+  --motion-easing-standard: cubic-bezier(0.2, 0, 0, 1);
+  --motion-easing-enter: cubic-bezier(0, 0, 0.2, 1);
+  --motion-easing-exit: cubic-bezier(0.4, 0, 1, 1);
+  --motion-easing-expressive: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* Type families (set by next/font in app/layout.tsx) */
+  --font-display: var(--font-tilt-warp), system-ui, sans-serif;
+  --font-text: var(--font-urbanist), system-ui, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+/* Dark theme. Dark (inverse) panels keep their colours, so everything inside .on-dark is unchanged.
+   Light surfaces turn to charcoal on a near-black ground, and dark actions turn light. */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --color-bg-canvas: var(--n850);
+  --color-bg-subtle: var(--n950);
+  --color-bg-muted: var(--n800);
+
+  --color-text-primary: var(--n100);
+  --color-text-secondary: var(--n400);
+  --color-text-tertiary: var(--n500);
+  --color-text-link: var(--p300);
+
+  --color-action-secondary: var(--n100);
+  --color-action-secondary-hover: var(--n200);
+  --color-action-secondary-pressed: var(--n300);
+  --color-action-on-secondary: var(--n900);
+  --color-action-secondary-lip: var(--n400);
+  --color-action-ghost-hover: var(--n800);
+  --color-action-ghost-pressed: var(--n700);
+  --color-action-disabled: var(--n800);
+
+  --color-border-subtle: var(--n700);
+  --color-border-strong: var(--n500);
+  --color-border-focus: var(--n100);
+
+  --color-feedback-error: var(--color-feedback-error-on-inverse);
+  --color-feedback-error-bg: #3a1712;
+  --color-feedback-success: var(--color-feedback-success-on-inverse);
+  --color-feedback-success-bg: #16291a;
+  --color-overlay-scrim-light: rgb(31 29 27 / 88%);
+
+  --elevation-1: 0 2px 8px rgb(0 0 0 / 40%);
+  --elevation-2: 0 12px 32px rgb(0 0 0 / 50%);
+}

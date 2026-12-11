@@ -1,0 +1,526 @@
+/* Reset, type scale and shared primitives (pill, icon button, panel, notch, tab). */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+  scroll-padding-top: 96px; /* 2.4.11: keep focused targets clear of anything sticky */
+}
+/* Lenis (components/SmoothScroll.tsx) moves the page itself each frame; native smoothing on top would lag it */
+html.lenis { scroll-behavior: auto; }
+
+body {
+  margin: 0;
+  background: var(--color-bg-subtle);
+  color: var(--color-text-primary);
+  font-family: var(--font-text);
+  font-weight: 500;
+  font-size: 16px;
+  line-height: 26px;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+p,
+ul,
+ol,
+figure,
+blockquote,
+dl,
+dd {
+  margin: 0;
+}
+
+ul[role="list"],
+.list-reset {
+  list-style: none;
+  padding: 0;
+}
+
+img,
+svg {
+  display: block;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+a {
+  color: inherit;
+}
+
+/* ---------- Type scale (handoff "Type") ---------- */
+.t-display-2xl,
+.t-display-xl,
+.t-display-lg,
+.t-h1,
+.t-h2,
+.t-h3 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  text-wrap: balance;
+}
+.t-display-2xl { font-size: 110px; line-height: 116px; letter-spacing: -0.02em; }
+.t-display-xl { font-size: 87px; line-height: 92px; letter-spacing: -0.02em; }
+.t-display-lg { font-size: 68px; line-height: 72px; letter-spacing: -0.015em; }
+.t-h1 { font-size: 54px; line-height: 60px; letter-spacing: -0.01em; }
+.t-h2 { font-size: 42px; line-height: 48px; letter-spacing: -0.01em; }
+.t-h3 { font-size: 33px; line-height: 40px; letter-spacing: -0.005em; }
+.t-h4 { font-size: 26px; line-height: 32px; font-weight: 700; }
+.t-h5 { font-size: 20px; line-height: 28px; font-weight: 700; }
+.t-body-lg { font-size: 20px; line-height: 32px; font-weight: 400; }
+.t-body-md { font-size: 16px; line-height: 26px; }
+.t-body-sm { font-size: 14px; line-height: 22px; }
+.t-label-lg { font-size: 16px; line-height: 20px; font-weight: 700; }
+.t-label-md { font-size: 14px; line-height: 18px; font-weight: 600; letter-spacing: 0.005em; }
+.t-caption { font-size: 13px; line-height: 20px; }
+
+/* Tablet: display sizes drop one step */
+@media (max-width: 1023px) {
+  .t-display-2xl { font-size: 87px; line-height: 92px; }
+  .t-display-xl { font-size: 68px; line-height: 72px; }
+  .t-display-lg { font-size: 54px; line-height: 60px; }
+}
+/* Mobile: hero uses H1, sections H2 */
+@media (max-width: 767px) {
+  .t-display-2xl,
+  .t-display-xl { font-size: 48px; line-height: 54px; letter-spacing: -0.01em; }
+  .t-display-lg { font-size: 40px; line-height: 46px; letter-spacing: -0.01em; }
+  .t-h1 { font-size: 42px; line-height: 48px; }
+  .t-h2 { font-size: 33px; line-height: 40px; }
+  .t-h3 { font-size: 26px; line-height: 32px; }
+  .t-h4 { font-size: 20px; line-height: 28px; }
+  .t-body-lg { font-size: 18px; line-height: 28px; }
+}
+
+/* Two-tone heading: one element, second line is a span */
+.tt-second {
+  display: block;
+  color: var(--color-text-secondary);
+}
+.on-dark .tt-second {
+  color: var(--color-text-on-inverse-secondary);
+}
+.accent {
+  color: var(--color-text-link);
+}
+.on-dark .accent {
+  color: var(--color-text-accent-on-inverse);
+}
+
+.muted { color: var(--color-text-secondary); }
+.on-dark .muted { color: var(--color-text-on-inverse-secondary); }
+
+/* ---------- Grounds: drive focus ring and notch colours ---------- */
+:root {
+  --ground: var(--color-bg-subtle); /* the colour behind panels; notches cut to it */
+  --focus-gap: var(--color-bg-canvas);
+  --focus-ring: var(--color-border-focus);
+}
+.on-dark {
+  color: var(--color-text-on-inverse);
+  --focus-gap: var(--n900);
+  --focus-ring: var(--color-border-focus-on-inverse);
+}
+
+:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--focus-gap), 0 0 0 5px var(--focus-ring);
+}
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: absolute;
+  top: 24px;
+  left: 24px;
+  z-index: 100;
+  padding: 12px 20px;
+  border-radius: var(--radius-full);
+  background: var(--color-action-inverse);
+  color: var(--color-text-primary);
+  font-weight: 700;
+  text-decoration: none;
+  transform: translateY(-200%);
+}
+.skip-link:focus-visible {
+  transform: none;
+}
+
+/* ---------- Action pill ---------- */
+.pill {
+  --pill-face: var(--color-action-primary);
+  --pill-face-hover: var(--color-action-primary-hover);
+  --pill-face-pressed: var(--color-action-primary-pressed);
+  --pill-label: var(--color-action-on-primary);
+  --pill-disc: var(--n900);
+  --pill-glyph: var(--n100);
+  --pill-lip: var(--color-action-primary-lip);
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  min-height: var(--size-control-lg);
+  padding: 6px 6px 6px 24px;
+  border: 0;
+  border-radius: var(--radius-full);
+  background: var(--pill-face);
+  color: var(--pill-label);
+  font-size: 16px;
+  line-height: 20px;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  box-shadow: 0 2px 0 var(--pill-lip);
+  transition:
+    background-color var(--motion-duration-base) var(--motion-easing-standard),
+    transform var(--motion-duration-fast) var(--motion-easing-standard),
+    box-shadow var(--motion-duration-fast) var(--motion-easing-standard);
+}
+.pill__disc {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: var(--size-disc-lg);
+  height: var(--size-disc-lg);
+  border-radius: var(--radius-full);
+  background: var(--pill-disc);
+  color: var(--pill-glyph);
+}
+.pill__disc svg {
+  width: 20px;
+  height: 20px;
+  transition: transform var(--motion-duration-base) var(--motion-easing-standard);
+}
+.pill:hover { background: var(--pill-face-hover); }
+.pill:hover .pill__disc svg { transform: translateX(4px); }
+.pill:active {
+  background: var(--pill-face-pressed);
+  transform: translateY(2px);
+  box-shadow: 0 0 0 var(--pill-lip);
+}
+.pill:focus-visible {
+  box-shadow: 0 0 0 2px var(--focus-gap), 0 0 0 5px var(--focus-ring);
+}
+.pill--md {
+  min-height: var(--size-control-md);
+  padding-left: 20px;
+  gap: 12px;
+  font-size: 14px;
+  line-height: 18px;
+  font-weight: 600;
+}
+.pill--md .pill__disc { width: var(--size-disc-md); height: var(--size-disc-md); }
+.pill--md .pill__disc svg { width: 16px; height: 16px; }
+.pill--full { width: 100%; justify-content: space-between; }
+
+.pill--secondary {
+  --pill-face: var(--color-action-secondary);
+  --pill-face-hover: var(--color-action-secondary-hover);
+  --pill-face-pressed: var(--color-action-secondary-pressed);
+  --pill-label: var(--color-action-on-secondary);
+  --pill-disc: var(--p400);
+  --pill-glyph: var(--n900);
+  --pill-lip: var(--color-action-secondary-lip);
+}
+.pill--outline {
+  --pill-face: transparent;
+  --pill-face-hover: var(--color-action-ghost-hover);
+  --pill-face-pressed: var(--color-action-ghost-pressed);
+  --pill-label: var(--color-text-primary);
+  --pill-lip: transparent;
+  outline: 1.5px solid var(--color-text-primary);
+  outline-offset: -1.5px;
+}
+.pill--inverse {
+  --pill-face: var(--color-action-inverse);
+  --pill-face-hover: var(--color-action-inverse-hover);
+  --pill-face-pressed: var(--color-action-inverse-pressed);
+  --pill-label: var(--n900);
+  --pill-disc: var(--p400);
+  --pill-glyph: var(--n900);
+  --pill-lip: var(--color-action-inverse-lip);
+}
+
+/* ---------- Icon button (44 disc) ---------- */
+.icon-btn {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: var(--size-target-min);
+  height: var(--size-target-min);
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-full);
+  background: var(--color-action-secondary);
+  color: var(--color-action-on-secondary);
+  cursor: pointer;
+  text-decoration: none;
+  transition: background-color var(--motion-duration-base) var(--motion-easing-standard);
+}
+.icon-btn svg { width: 20px; height: 20px; }
+.icon-btn:hover { background: var(--color-action-secondary-hover); }
+.icon-btn--brand { background: var(--color-action-primary); color: var(--n900); }
+.icon-btn--brand:hover { background: var(--color-action-primary-hover); }
+.icon-btn--outline {
+  background: transparent;
+  color: currentColor;
+  outline: 1.5px solid currentColor;
+  outline-offset: -1.5px;
+}
+.icon-btn--outline:hover { background: var(--color-action-ghost-hover); }
+.on-dark .icon-btn--outline:hover { background: var(--n800); }
+.icon-btn--glass {
+  background: var(--color-overlay-scrim-dark);
+  backdrop-filter: blur(16px);
+  color: var(--n100);
+}
+
+/* Text link that still meets the 44px target */
+.text-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--size-target-min);
+  padding: 0 4px;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  border-radius: var(--radius-sm);
+}
+.text-link:hover { text-decoration-thickness: 2px; }
+.inline-link {
+  color: var(--color-text-link);
+  font-weight: 600;
+  text-underline-offset: 3px;
+}
+.on-dark .inline-link { color: var(--color-text-accent-on-inverse); }
+
+/* ---------- Icon tile (decorative) ---------- */
+.icon-tile {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-md);
+  background: var(--n900);
+  color: var(--n100);
+  box-shadow: var(--elevation-tile);
+}
+.icon-tile svg { width: 22px; height: 22px; }
+.icon-tile--brand { background: var(--p400); color: var(--n900); box-shadow: var(--elevation-glow); }
+.icon-tile--light { background: var(--n100); color: var(--n900); }
+
+/* ---------- Layout shell ---------- */
+/* Section rhythm: every section, panel or not, insets its content by --section-pad-y/x and
+   leaves --section-head-gap between its heading block and its content. Set per breakpoint only here. */
+.page {
+  --gutter: var(--space-panel-gutter);
+  --section-pad-y: var(--space-layout-md);
+  --section-pad-x: var(--space-layout-md);
+  --section-head-gap: var(--space-layout-sm);
+  display: flex;
+  flex-direction: column;
+  gap: var(--gutter);
+  padding: var(--gutter);
+}
+.panel {
+  position: relative;
+  border-radius: var(--radius-xl);
+  background: var(--color-bg-canvas);
+  padding: var(--section-pad-y) var(--section-pad-x);
+}
+.panel--dark {
+  background: var(--color-bg-inverse);
+}
+.panel--dense { padding: var(--space-layout-sm); }
+.container {
+  width: 100%;
+  max-width: 1280px;
+  margin-inline: auto;
+}
+
+@media (max-width: 1023px) {
+  .page { --gutter: 12px; --section-pad-y: var(--space-layout-sm); --section-pad-x: var(--space-layout-sm); }
+}
+@media (max-width: 767px) {
+  .page { --gutter: var(--space-2); --section-pad-y: var(--space-5); --section-pad-x: var(--space-4); --section-head-gap: var(--space-5); }
+  .panel--dense { padding: var(--space-5) var(--space-4); }
+}
+
+/* ---------- Notches ----------
+   A corner notch is a ground-coloured bite holding a real control.
+   Ears are 20px quarter-circles so the panel edge curves into the bite. */
+.notch {
+  position: absolute;
+  z-index: 1;
+  display: flex;
+  background: var(--ground);
+}
+.notch::before,
+.notch::after {
+  content: "";
+  position: absolute;
+  width: var(--radius-lg);
+  height: var(--radius-lg);
+  pointer-events: none;
+}
+.notch--bl {
+  padding: var(--space-notch-gap) var(--space-notch-gap) 0 0;
+  left: 0;
+  bottom: 0;
+  border-top-right-radius: calc(var(--notch-r, 22px) + var(--space-notch-gap));
+}
+.notch--bl::before { left: 0; bottom: 100%; background: radial-gradient(circle at 100% 0, transparent 19.5px, var(--ground) 20px); }
+.notch--bl::after { left: 100%; bottom: 0; background: radial-gradient(circle at 100% 0, transparent 19.5px, var(--ground) 20px); }
+.notch--pill { --notch-r: 26px; }
+/* The bite covers the host's corner; a rounded clip there would cut the control (component-language-v2 "The notch"). */
+[class]:has(> .notch--bl) { border-bottom-left-radius: 0; } /* hero pill notch; cards use .notched (marketing.css) */
+
+/* Edge tab rising from a panel's top or bottom edge */
+.tab {
+  position: absolute;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: var(--size-target-min);
+  padding: 0 20px;
+  background: var(--ground);
+  color: var(--color-text-primary);
+  font-size: 14px;
+  line-height: 18px;
+  font-weight: 600;
+  text-decoration: none;
+}
+.tab svg { width: 16px; height: 16px; }
+.tab::before,
+.tab::after {
+  content: "";
+  position: absolute;
+  width: var(--radius-lg);
+  height: var(--radius-lg);
+}
+.tab--bottom { bottom: 0; border-radius: var(--radius-lg) var(--radius-lg) 0 0; }
+.tab--bottom::before { right: 100%; bottom: 0; background: radial-gradient(circle at 0 0, transparent 19.5px, var(--ground) 20px); }
+.tab--bottom::after { left: 100%; bottom: 0; background: radial-gradient(circle at 100% 0, transparent 19.5px, var(--ground) 20px); }
+.tab--top { top: 0; left: 64px; border-radius: 0 0 var(--radius-lg) var(--radius-lg); }
+.tab--top::before { right: 100%; top: 0; background: radial-gradient(circle at 0 100%, transparent 19.5px, var(--ground) 20px); }
+.tab--top::after { left: 100%; top: 0; background: radial-gradient(circle at 100% 100%, transparent 19.5px, var(--ground) 20px); }
+a.tab:focus-visible { box-shadow: inset 0 0 0 3px var(--color-border-focus); }
+
+/* ---------- Wave disc (components/WaveDisc.tsx) ----------
+   Five feather layers sweep up from the bottom left, swell, settle, and sweep again, while a ring traces the
+   circle's outline: it spins and its arc grows and shrinks. The ring takes currentColor. */
+.wave-disc { display: block; width: 100%; height: 100%; color: var(--p500); }
+.wave-disc__track,
+.wave-disc__ring { fill: none; stroke: currentColor; stroke-width: 3; }
+.wave-disc__track { opacity: 0.2; }
+.wave-disc__ring {
+  stroke-linecap: round;
+  stroke-dasharray: 25 75;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation:
+    ring-spin 1200ms linear infinite,
+    ring-dash 2400ms var(--motion-easing-standard) infinite;
+}
+@keyframes ring-spin { to { transform: rotate(360deg); } }
+@keyframes ring-dash {
+  0% { stroke-dasharray: 8 92; stroke-dashoffset: 0; }
+  50% { stroke-dasharray: 60 40; stroke-dashoffset: -20; }
+  100% { stroke-dasharray: 8 92; stroke-dashoffset: -100; }
+}
+.wave-disc__layer {
+  transform-box: fill-box;
+  transform-origin: left bottom;
+  animation: wave-sweep 2400ms var(--motion-easing-standard) infinite alternate both;
+}
+@keyframes wave-sweep {
+  0% { transform: translate(-14%, 24%) rotate(9deg); opacity: 0; }
+  30% { opacity: 1; }
+  65% { transform: translate(2%, -3%) rotate(-1deg); }
+  100% { transform: none; }
+}
+
+
+/* ---------- Loading intro (app/layout.tsx) ----------
+   Every full page load (not in-app page changes), with motion on and no jump link in the URL. The pre-paint
+   script sets <html data-intro="hold">: a blank screen in the page colour covers everything, and the wave
+   disc pops in at its centre. Once the page and its fonts have loaded, and at least 1.2s has passed (3s at
+   most), it switches to "reveal": the screen lifts up off the top, uncovering the page, and the disc rides
+   up with it, fading out as it goes. Then the attribute goes.
+   No JS, reduced or paused motion: no intro and no wait. */
+.intro-splash { display: none; }
+[data-intro] .intro-splash {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  background: var(--color-bg-subtle); /* the body colour, so the screen reads as the page before it fills in */
+  pointer-events: none;
+}
+.intro-splash .wave-disc {
+  width: 184px; /* the disc is 168 inside the ring */
+  height: 184px;
+  animation: intro-disc-in var(--motion-duration-slow) var(--motion-easing-expressive) both;
+}
+/* In the intro the waves sweep in once and stay; the ring keeps spinning while it waits. */
+.intro-splash .wave-disc__layer { animation: wave-sweep var(--motion-duration-scene) var(--motion-easing-expressive) both; }
+@keyframes intro-disc-in { from { transform: scale(0.6); opacity: 0; } }
+/* The lift: slow to start, quick through the middle, settling off the top. Its bottom edge rounds as it
+   leaves, like the page's panels. The disc rides up with it, climbing a little ahead, and fades as it nears
+   the top (linear timing, so its keyframes line up with the screen's travel). */
+[data-intro="reveal"] .intro-splash { animation: intro-lift var(--motion-duration-scene) cubic-bezier(0.7, 0, 0.2, 1) both; }
+[data-intro="reveal"] .intro-splash .wave-disc { animation: intro-disc-out var(--motion-duration-scene) linear both; }
+@keyframes intro-lift {
+  to { transform: translateY(-100%); border-radius: 0 0 var(--radius-xl) var(--radius-xl); }
+}
+@keyframes intro-disc-out {
+  25% { transform: translateY(-8px); opacity: 1; }
+  55%,
+  to { transform: translateY(-40px); opacity: 0; }
+}
+
+/* ---------- Motion preferences ----------
+   data-motion on <html> starts from the system setting and the display settings toggle overrides it (app/layout.tsx). */
+:root[data-motion="reduce"] {
+  /* Reduced motion removes motion nobody asked for, and keeps what answers the visitor.
+     Removed: smooth and animated scrolling (here and SmoothScroll.tsx), scroll reveals (Reveal.tsx), autoplay
+     and loops (marquee, hotspot pulse, the wave layers), the loading intro (app/layout.tsx), and the header
+     resizing as the page scrolls. Each has its own rule beside it.
+     Kept: every transition that answers a click, tap, hover or key: colour and fade, disclosures opening,
+     small nudges and lifts, panel changes, form feedback, and the loader's ring, which shows status. */
+  scroll-behavior: auto;
+  .wave-disc__layer { animation: none; } /* the settled frame */
+  /* the sent state's check fades in rather than popping from 60% scale */
+  .form-card--done > .icon-tile,
+  .auth-form--done > .icon-tile { animation-name: fade-in; }
+}
+@keyframes fade-in { from { opacity: 0; } }
+
+cite { font-style: normal; }
