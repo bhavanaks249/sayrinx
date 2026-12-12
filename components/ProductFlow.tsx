@@ -3,6 +3,7 @@ import conversations from "@/assets/screens/conversations.png";
 import knowledge from "@/assets/screens/knowledge.png";
 import { AgentStar } from "./AgentMark";
 import { ChatWidget } from "./ChatWidget";
+import { FlowStack } from "./FlowStack";
 import { Icon, type IconName } from "./Icon";
 import { Pattern } from "./Pattern";
 import { ScreenFrame } from "./ScreenFrame";
@@ -58,11 +59,11 @@ const steps: Step[] = [
   },
 ];
 
-/** Product flow: every step is on the page, so nothing waits for a click. On desktop the cards stack like
-    folders as you scroll, and the name of each earlier step stays in view (design/agent-mark-and-showcase.md). */
+/** Product flow: every step is on the page, so nothing waits for a click. The cards stack like folders as
+    you scroll; where a card fits the screen, the names of earlier steps stay in view (design/agent-mark-and-showcase.md). */
 export function ProductFlow() {
   return (
-    <ol className="flow list-reset">
+    <FlowStack>
       {steps.map((s) => (
         <li key={s.id} id={s.id} className="flow__step">
           <p className="flow__head">
@@ -97,6 +98,6 @@ export function ProductFlow() {
           </div>
         </li>
       ))}
-    </ol>
+    </FlowStack>
   );
 }

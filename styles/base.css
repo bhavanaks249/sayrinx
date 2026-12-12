@@ -325,6 +325,7 @@ a {
 .icon-tile {
   display: grid;
   place-items: center;
+  flex: none;
   width: 48px;
   height: 48px;
   border-radius: var(--radius-md);

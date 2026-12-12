@@ -26,7 +26,7 @@ export function Header({ current, tone = "light" }: { current: string; tone?: "l
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  // Mobile menu: focus moves in, Escape closes and returns focus to the button, a click outside closes.
+  // Mobile menu: focus moves in, Escape closes and returns focus to the button, a click or Tab outside closes.
   useEffect(() => {
     if (!open) return;
     menuRef.current?.querySelector<HTMLElement>("a")?.focus();
@@ -36,15 +36,17 @@ export function Header({ current, tone = "light" }: { current: string; tone?: "l
         buttonRef.current?.focus();
       }
     };
-    // A tap or click anywhere outside the bar and its panel closes it; focus stays where the visitor put it.
-    const onPointer = (e: PointerEvent) => {
+    // A tap, click or Tab anywhere outside the bar and its panel closes it; focus stays where the visitor put it.
+    const onOutside = (e: Event) => {
       if (!buttonRef.current?.closest("header")?.contains(e.target as Node)) setOpen(false);
     };
     document.addEventListener("keydown", onKey);
-    document.addEventListener("pointerdown", onPointer);
+    document.addEventListener("pointerdown", onOutside);
+    document.addEventListener("focusin", onOutside);
     return () => {
       document.removeEventListener("keydown", onKey);
-      document.removeEventListener("pointerdown", onPointer);
+      document.removeEventListener("pointerdown", onOutside);
+      document.removeEventListener("focusin", onOutside);
     };
   }, [open]);
 

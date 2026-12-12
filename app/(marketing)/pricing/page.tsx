@@ -61,7 +61,10 @@ export default function Pricing() {
         </div>
       </section>
 
-      <section aria-label="Plans">
+      <section aria-labelledby="plans-title">
+        <h2 id="plans-title" className="visually-hidden">
+          Plans
+        </h2>
         <PricingCards />
       </section>
 

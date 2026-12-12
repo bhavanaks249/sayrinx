@@ -51,7 +51,12 @@ export default function BehindTheVoice() {
           </p>
         </div>
         <div className="voice__photo">
-          <PhotoPlaceholder photo={counterChat} small={counterChatSmall} sizes="100vw" focus="50% 38%" alt="Café worker facing a customer across the counter." />
+          <PhotoPlaceholder
+            photo={counterChat}
+            small={counterChatSmall}
+            sizes="(max-width: 1327px) 100vw, 1280px"
+            alt="Café worker facing a customer across the counter."
+          />
           <p className="voice__caption">
             <strong className="t-h5">say + syrinx</strong>
             <span className="t-body-sm muted">A syrinx is how a bird sings.</span>

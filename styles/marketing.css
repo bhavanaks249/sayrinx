@@ -127,6 +127,9 @@
   display: flex;
   flex-direction: column;
   gap: 24px;
+  max-height: calc(100dvh - 96px); /* below the bar; a phone on its side scrolls the panel */
+  overflow-y: auto;
+  overscroll-behavior: contain;
   padding: 24px;
   border-radius: var(--radius-lg);
   background: var(--color-bg-canvas);
@@ -136,6 +139,9 @@
   --focus-ring: var(--color-border-focus);
 }
 .mobile-menu[hidden] { display: none; }
+@media (min-width: 1024px) {
+  .mobile-menu { display: none; } /* left open while a tablet turns to landscape */
+}
 .mobile-menu__link {
   display: flex;
   align-items: center;
@@ -233,6 +239,7 @@
   --ground: var(--color-bg-inverse); /* the notch cuts to the dark panel */
   position: relative;
   display: flex;
+  min-width: 0; /* the photo fills its column, never widens it */
   min-height: 560px;
   border-radius: var(--radius-lg);
   background: var(--n800);
@@ -274,7 +281,7 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  color: var(--color-text-tertiary);
+  color: var(--color-text-secondary);
 }
 .bubble {
   max-width: 85%;
@@ -414,6 +421,7 @@
 /* The card's cut-out is a clip-path polygon set in NotchCard.tsx. */
 .notched--br .notched__btn { right: 0; bottom: 0; }
 .notched--tr .notched__btn { right: 0; top: 0; }
+.notched--br .card > div:last-child { padding-right: 40px; } /* the text clears the corner button */
 .notched__btn { position: absolute; z-index: 1; background: var(--color-action-secondary); color: var(--color-action-on-secondary); }
 .notched__btn svg { transition: transform var(--motion-duration-base) var(--motion-easing-standard); }
 /* Focus traces both shapes: chained drop-shadows grow the clipped card and the button by 2px (gap)
@@ -438,13 +446,13 @@
 .notched:is(:hover, :focus-visible) .notched__btn { background: var(--color-action-secondary-hover); }
 
 .card--stat { justify-content: space-between; }
-.card > .dial { position: relative; flex-direction: row; align-items: center; gap: 20px; }
+.card > .dial { position: relative; flex-flow: row wrap; align-items: center; gap: 20px; }
 .dial__ring { width: 112px; height: 112px; flex: none; }
 .dial__ring line { stroke-width: 7; stroke-linecap: round; }
 .dial__team { stroke: var(--n600); }
 .dial__agent { stroke: var(--p400); }
-.dial__star { position: absolute; left: 42px; top: 50%; transform: translateY(-50%); color: var(--p400); }
-.dial__key { display: flex; flex-direction: column; gap: 8px; color: var(--color-text-on-inverse-secondary); }
+.dial__star { position: absolute; left: 42px; top: 56px; transform: translateY(-50%); color: var(--p400); } /* the ring's centre, also when the key wraps below it */
+.dial__key { flex: 1 1 120px; display: flex; flex-direction: column; gap: 8px; color: var(--color-text-on-inverse-secondary); }
 .dial__key li { display: flex; align-items: center; gap: 8px; }
 .dial__swatch { width: 12px; height: 6px; border-radius: var(--radius-full); }
 .dial__swatch--team { background: var(--n600); }
@@ -463,8 +471,7 @@
 
 .card--photo { padding: 16px 16px 32px; }
 .card--photo > div:last-child { padding-inline: 16px; }
-.card--photo > .card--photo__art { position: relative; flex: 1; min-height: 300px; }
-.card--photo__img { position: absolute; inset: 0; }
+.card--photo > .card--photo__art { position: relative; }
 /* Text on a photo sits on a solid card */
 .card--photo__note { position: absolute; left: 12px; bottom: 12px; display: grid; gap: 10px; width: 216px; padding: 12px; border-radius: var(--radius-md); background: var(--color-bg-canvas); color: var(--color-text-secondary); }
 .card--photo__note .snip__confidence { grid-template-columns: 1fr; gap: 8px; }
@@ -477,11 +484,10 @@
   grid-template-columns: 1.618fr 1fr;
   gap: 56px;
   align-items: center;
-  min-height: 576px;
   padding: 16px 64px 16px 16px;
   overflow: hidden;
 }
-.story__photo { align-self: stretch; min-height: 320px; }
+.story__photo { align-self: stretch; }
 .story__copy { display: flex; flex-direction: column; align-items: flex-start; gap: 24px; padding-block: 40px; }
 .story__band { position: absolute; left: 0; right: 0; bottom: 0; }
 
@@ -672,6 +678,7 @@
 .cta { display: flex; flex-direction: column; padding: 0; overflow: hidden; }
 .cta__copy { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 32px 48px; padding: 104px 48px 48px; }
 .cta__text { display: flex; flex-direction: column; gap: 24px; max-width: 61.8%; } /* wraps the headline so the actions fit beside it */
+.cta__text .accent { display: block; } /* always its own line, as in the hero */
 .cta__art { position: relative; min-height: 160px; }
 .cta__art .pattern { opacity: 1; } /* nothing sits on this strip, so no need to quiet it */
 
@@ -733,7 +740,6 @@
   padding: 32px 0 32px 48px;
 }
 .intro__split > div { display: flex; flex-direction: column; gap: 20px; outline: none; }
-.intro__photo { min-height: 360px; }
 
 /* ---------- Contact ---------- */
 .contact {
@@ -760,7 +766,7 @@
 }
 .contact__facts { display: flex; flex-direction: column; gap: 8px; }
 .contact__facts li { display: flex; align-items: center; gap: 10px; }
-.contact__facts svg { color: var(--p400); }
+.contact__facts svg { flex: none; color: var(--p400); }
 
 .form-card {
   position: relative;
@@ -868,8 +874,9 @@
 .auth-form { display: flex; flex-direction: column; gap: 20px; width: 100%; max-width: 400px; }
 .auth-form__head { display: flex; flex-direction: column; gap: 8px; margin-bottom: 4px; }
 .auth-form__row { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+.auth-form__row .inline-link { display: inline-flex; align-items: center; min-height: var(--size-target-min); }
 .auth-form__back { align-self: center; }
-.auth-form--done { align-items: flex-start; }
+.auth-form--done { align-items: flex-start; overflow-wrap: anywhere; } /* it repeats the visitor's email, however long */
 .auth-form--done h1 { outline: none; }
 
 /* ---------- Form microinteractions (contact and auth forms) ----------
@@ -946,6 +953,12 @@
 .legal__list { display: flex; flex-direction: column; gap: 6px; margin: 0; padding-left: 20px; }
 .legal__list li::marker { content: "·  "; }
 
+/* Small laptops: the copy column is too narrow beside a photo that keeps its shape, so the story stacks as on tablet */
+@media (min-width: 1024px) and (max-width: 1199px) {
+  .story { grid-template-columns: 1fr; padding: 16px 16px 40px; }
+  .story__copy { padding: 0 24px; }
+}
+
 /* ---------- Tablet ---------- */
 @media (max-width: 1023px) {
   .hero { min-height: 0; }
@@ -1020,7 +1033,7 @@
   .intro { padding: 80px 8px 8px; min-height: 0; }
   .site-header-wrap { padding: 8px 0 0; margin-bottom: calc(-72px - var(--gutter)); }
   .hero__copy { padding: 32px 8px 16px; gap: 24px; }
-  .hero__media { min-height: 380px; }
+  .hero__media { min-height: 300px; }
   .hero__chip { display: none; } /* the lead says the same; the photo needs the room */
   .hero__chat { inset: 16px 16px 84px; }
   .bento--row1 { grid-template-columns: 1fr; }
@@ -1046,7 +1059,6 @@
   .footer__legal { flex-direction: column; align-items: flex-start; }
   .intro__split { padding: 16px 8px; }
   .intro__center { padding: 48px 8px 56px; }
-  .intro__photo { min-height: 240px; }
   .contact { padding: 8px; }
   .contact__glass { margin-top: 100px; padding: 24px; }
   .form-card { padding: 24px 16px; }
@@ -1203,7 +1215,7 @@ html[data-theme="dark"] .screen--phone .screen__glass { box-shadow: 0 0 0 1px va
   border-radius: var(--radius-lg);
   background: var(--color-bg-subtle);
 }
-.who__photo { aspect-ratio: 16 / 10; border-radius: var(--radius-md); }
+.who__photo { border-radius: var(--radius-md); }
 .who__text { display: flex; flex-direction: column; gap: 6px; padding: 20px 16px 16px; }
 .who__asks { margin-top: 6px; }
 /* page.tsx picks the columns and tall cards from the card count, so every row is full */
@@ -1211,12 +1223,12 @@ html[data-theme="dark"] .screen--phone .screen__glass { box-shadow: 0 0 0 1px va
   .who--3 { grid-template-columns: repeat(3, 1fr); }
   .who--4 { grid-template-columns: repeat(4, 1fr); }
   .who__item--tall { grid-row: span 2; }
-  .who__item--tall .who__photo { flex: 1; aspect-ratio: auto; }
+  .who__item--tall .who__photo { flex: 1; }
 }
 /* Two columns: the first card goes tall only when the count is odd */
 @media (min-width: 768px) and (max-width: 1199px) {
   .who__item:first-child:nth-last-child(odd) { grid-row: span 2; }
-  .who__item:first-child:nth-last-child(odd) .who__photo { flex: 1; aspect-ratio: auto; }
+  .who__item:first-child:nth-last-child(odd) .who__photo { flex: 1; }
 }
 
 /* ---------- Product flow ---------- */
@@ -1230,13 +1242,14 @@ html[data-theme="dark"] .screen--phone .screen__glass { box-shadow: 0 0 0 1px va
 .flow__head { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: var(--flow-head); }
 .flow__line { color: var(--color-text-on-inverse-secondary); }
 .flow__body { display: grid; grid-template-columns: 1fr 1.7fr; gap: 40px; align-items: center; }
-/* Stack like folders on scroll: each card stops one head lower than the last. Only where a whole card fits
-   under the site header, or the next card would cover text nobody has seen yet. */
-@media (min-width: 1024px) and (min-height: 728px) {
-  :root:not([data-motion="reduce"]) .flow__step { position: sticky; top: 88px; }
-  :root:not([data-motion="reduce"]) .flow__step:nth-child(2) { top: calc(88px + var(--flow-head)); }
-  :root:not([data-motion="reduce"]) .flow__step:nth-child(3) { top: calc(88px + 2 * var(--flow-head)); }
+/* Stack like folders on scroll: each card stops one head lower than the last. A card too tall for that stops
+   when its end comes into view, so the next card never covers text nobody has seen yet. */
+:root:not([data-motion="reduce"]) .flow__step {
+  position: sticky;
+  top: min(88px + var(--flow-i, 0) * var(--flow-head), 100svh - var(--card-h, 9999px) - 16px); /* --card-h: FlowStack.tsx */
 }
+.flow__step:nth-child(2) { --flow-i: 1; }
+.flow__step:nth-child(3) { --flow-i: 2; }
 .flow__copy { display: flex; flex-direction: column; gap: 24px; }
 .flow__copy h3 .agent-star { margin-right: 4px; }
 .flow__points { display: grid; gap: 8px; }
@@ -1265,7 +1278,11 @@ html[data-theme="dark"] .screen--phone .screen__glass { box-shadow: 0 0 0 1px va
 }
 
 /* ---------- Chat widget (components/ChatWidget.tsx) ---------- */
+/* Light in either theme, so its text keeps the light theme's colours. */
 .widget {
+  --color-text-secondary: var(--n700);
+  --color-text-tertiary: var(--n600);
+  --color-text-link: var(--p600);
   width: min(360px, 100%);
   overflow: hidden;
   border-radius: var(--radius-xl);
@@ -1274,6 +1291,7 @@ html[data-theme="dark"] .screen--phone .screen__glass { box-shadow: 0 0 0 1px va
   box-shadow: 0 24px 48px rgb(0 0 0 / 35%);
 }
 .widget__head { display: flex; align-items: center; gap: 12px; padding: 16px 20px; background: var(--n900); color: var(--n100); }
+.widget__head > svg { flex: none; }
 .widget__avatar { display: grid; place-items: center; width: 40px; height: 40px; border-radius: var(--radius-full); background: var(--n800); color: var(--p400); flex: none; }
 .widget__title { display: flex; flex-direction: column; margin-right: auto; }
 .widget__sub { color: var(--color-text-on-inverse-secondary); }
@@ -1371,7 +1389,7 @@ html[data-theme="dark"] .screen--phone .screen__glass { box-shadow: 0 0 0 1px va
 @media (max-width: 767px) {
   .who { grid-template-columns: 1fr; }
   .who__item { display: grid; grid-template-columns: 112px 1fr; } /* photo beside the text, so the list stays short */
-  .who__photo { aspect-ratio: auto; }
+  .who__photo { align-self: center; }
   .who__text { justify-content: center; gap: 4px; padding: 12px 8px 12px 16px; }
   .flow__step { padding: 0 16px 16px; }
   .flow__stage { padding: 24px 16px; }
@@ -1400,25 +1418,24 @@ html[data-theme="dark"] .screen--phone .screen__glass { box-shadow: 0 0 0 1px va
   color: var(--color-text-primary);
 }
 .on-dark .snip { background: var(--n800); color: var(--n100); }
-.snip__meta { display: flex; align-items: center; gap: 6px; color: var(--color-text-tertiary); }
+.snip__meta { display: flex; align-items: center; gap: 6px; color: var(--color-text-secondary); }
 .on-dark .snip__meta { color: var(--color-text-on-inverse-secondary); }
 .snip__meta svg { width: 16px; height: 16px; flex: none; }
 .snip__sep { width: 3px; height: 3px; margin: 0 4px; border-radius: 50%; background: currentColor; }
 
-.shot { width: 100%; max-width: 560px; border-radius: var(--radius-md); overflow: hidden; }
+.shot { width: 100%; border-radius: var(--radius-md); overflow: hidden; }
 .shot img { display: block; width: 100%; height: auto; }
 
 
 /* ---------- Behind the Voice (app/(marketing)/behind-the-voice, Figma 177:5588) ---------- */
-/* Intro: centred title, then a wide photo with the "say + syrinx" card pinned to its lower left. */
+/* Intro: centred title, then a wide photo with the "say + syrinx" card pinned to its lower right, clear of the people. */
 .intro--voice { padding-bottom: 24px; }
 .intro--voice .intro__center { padding-bottom: 48px; }
 .intro--voice .intro__center .t-body-lg { max-width: 620px; }
-.voice__photo { position: relative; margin-inline: 24px; }
-.voice__photo .photo { min-height: 480px; }
+.voice__photo { position: relative; align-self: center; width: min(1280px, 100% - 48px); }
 .voice__caption {
   position: absolute;
-  left: 24px;
+  right: 24px;
   bottom: 24px;
   display: flex;
   flex-direction: column;
@@ -1467,12 +1484,12 @@ html[data-theme="dark"] .screen--phone .screen__glass { box-shadow: 0 0 0 1px va
 .promises > li { display: flex; }
 .promises > li > .notched { flex: 1; }
 .promises .card { flex: 1; }
-.promises .card--dark > div:last-child { padding-right: 64px; } /* the text clears the corner button; the illustration uses the full width */
 
+@media (min-width: 1024px) and (max-width: 1199px) {
+  .word__term { font-size: 54px; line-height: 60px; } /* "Sayrinx" fits its card */
+}
 @media (max-width: 1023px) {
-  .voice__photo { margin-inline: 12px; }
-  .voice__photo .photo { min-height: 380px; }
-  .voice__caption { left: 12px; right: 12px; bottom: 12px; width: auto; }
+  .voice__photo { width: calc(100% - 24px); }
   .words { grid-template-columns: 1fr; gap: 8px; }
   .word { display: grid; grid-template-columns: 300px 1fr; grid-template-rows: auto 1fr; column-gap: 32px; min-height: 0; }
   .word__term { grid-column: 1; }
@@ -1489,8 +1506,8 @@ html[data-theme="dark"] .screen--phone .screen__glass { box-shadow: 0 0 0 1px va
 }
 @media (max-width: 767px) {
   .intro--voice .intro__center { padding-bottom: 32px; }
-  .voice__photo { margin-inline: 0; }
-  .voice__photo .photo { min-height: 300px; }
+  .voice__photo { width: 100%; }
+  .voice__caption { position: static; width: auto; padding: 16px 8px; box-shadow: none; } /* under the photo, which is too small to share */
   .word { display: flex; gap: 4px; padding: 24px; }
   .word__term { font-size: 42px; line-height: 48px; } /* Heading/H1 on mobile */
   .word__def { align-self: stretch; margin-top: 0 !important; padding-top: 20px; }
@@ -1514,13 +1531,14 @@ html[data-theme="dark"] .screen--phone .screen__glass { box-shadow: 0 0 0 1px va
   background: var(--color-bg-canvas);
   color: var(--color-text-secondary);
 }
-.snip__source span { flex: 1; }
+.snip__source span { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.snip__source svg { flex: none; }
 .snip__source--used { background: var(--color-bg-brand-subtle); color: var(--n900); } /* light orange in either theme */
 .snip__handoff { display: flex; align-items: center; gap: 8px; color: var(--color-text-on-inverse-secondary); }
 .snip__who { white-space: nowrap; display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: var(--radius-full); background: var(--n700); color: var(--n100); }
 .snip__who .agent-star { color: var(--p400); }
 .snip__who--team { background: var(--p400); color: var(--n900); }
-.snip__confidence { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 4px 12px; color: var(--color-text-tertiary); }
+.snip__confidence { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 4px 12px; color: var(--color-text-secondary); }
 .snip__meter { position: relative; height: 6px; border-radius: var(--radius-full); background: var(--color-bg-canvas); }
 .snip__meter-fill { position: absolute; inset: 0 auto 0 0; border-radius: inherit; background: var(--n500); }
 .snip__meter-line { position: absolute; top: -4px; bottom: -4px; width: 2px; border-radius: 1px; background: var(--p500); }
@@ -1528,8 +1546,7 @@ html[data-theme="dark"] .screen--phone .screen__glass { box-shadow: 0 0 0 1px va
 /* Below desktop these cards span the full width, so their illustrations do too. On tablets the snippet cards
    put the illustration beside the text. */
 @media (max-width: 1023px) {
-  .snip,
-  .shot { max-width: none; }
+  .snip { max-width: none; }
 }
 @media (min-width: 768px) and (max-width: 1023px) {
   .bento--row1 .card--light,
