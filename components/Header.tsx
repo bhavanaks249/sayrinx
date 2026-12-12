@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { Logo } from "./Logo";
 import { PillLink } from "./Pill";
+import { Prefs } from "./Prefs";
 
 const links = [
   { href: "/", label: "Product" },
@@ -119,6 +120,7 @@ export function Header({ current, tone = "light" }: { current: string; tone?: "l
           <PillLink href="/signup" full>
             Start free trial
           </PillLink>
+          <Prefs labels />
         </div>
       </div>
     </header>

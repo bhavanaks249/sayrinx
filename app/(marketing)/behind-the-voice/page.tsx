@@ -54,7 +54,8 @@ export default function BehindTheVoice() {
           <PhotoPlaceholder
             photo={counterChat}
             small={counterChatSmall}
-            sizes="(max-width: 1327px) 100vw, 1280px"
+            sizes="100vw"
+            focus="20% 49%"
             alt="Café worker facing a customer across the counter."
           />
           <p className="voice__caption">

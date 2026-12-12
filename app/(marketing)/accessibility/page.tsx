@@ -22,7 +22,7 @@ const sections: LegalSection[] = [
       <ul className="legal__list">
         <li>Links, buttons and form fields work with a keyboard, and show a clear outline when they have focus.</li>
         <li>Text and controls are checked against the WCAG contrast ratios.</li>
-        <li>The buttons at the bottom left of every page switch between light and dark, and pause animations.</li>
+        <li>The buttons at the bottom left of every page switch between light and dark, and pause animations. On phones and tablets they are in the menu, or at the bottom of the log-in pages.</li>
         <li>Nothing moves on its own if your device asks for reduced motion, and the moving strip on the home page has a Pause button.</li>
         <li>Forms list every problem at the top and say how to fix it next to the field.</li>
       </ul>

@@ -4,7 +4,6 @@ import { Icon } from "./Icon";
 // shortcut: stock photos (Unsplash, photo ID at the end of each filename); swap the files and their alt text once real photos exist.
 // Make new ones with design/grade-photo.py.
 // Without a photo it is a grey box, hidden from screen readers.
-// The box takes the photo's own shape, so nothing is cropped; only a layout that sets its height (hero, sign-in panel, tall card) crops.
 export function PhotoPlaceholder({
   photo,
   small,
@@ -23,7 +22,7 @@ export function PhotoPlaceholder({
   className?: string;
 }) {
   return (
-    <div className={`photo photo--${tone} ${className ?? ""}`} style={photo && { aspectRatio: `${photo.width} / ${photo.height}` }}>
+    <div className={`photo photo--${tone} ${className ?? ""}`}>
       {photo ? (
         <picture>
           {small && <source srcSet={`${small.src} ${small.width}w, ${photo.src} ${photo.width}w`} sizes={sizes} />}

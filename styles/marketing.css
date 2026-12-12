@@ -100,25 +100,43 @@
 }
 .site-header__login { font-size: 14px; font-weight: 600; text-decoration: none; padding: 0 8px; white-space: nowrap; }
 .site-header__menu-btn { display: none; }
-/* Display settings: small, fixed bottom left, above everything but the mobile menu. */
-.prefs { position: fixed; left: 16px; bottom: 16px; z-index: 40; display: flex; flex-direction: column; gap: 8px; }
+/* Display settings (components/Prefs.tsx). Plain icons in a 44px target; in the menu, rows with their names. */
+.prefs { display: flex; }
 .prefs__btn {
   position: relative;
-  display: grid;
-  place-items: center;
-  width: 36px; /* the hit area is 44 (::after), like the Toggle's 32 track in a 44 hit area */
-  height: 36px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-width: var(--size-target-min);
+  min-height: var(--size-target-min);
   padding: 0;
   border: 0;
   border-radius: var(--radius-full);
-  background: var(--color-bg-canvas);
-  color: var(--color-text-primary);
-  box-shadow: 0 0 0 1px var(--color-border-strong), var(--elevation-1); /* 3:1 edge on any ground (WCAG 1.4.11) */
+  background: transparent;
+  color: inherit;
+  font: inherit;
   cursor: pointer;
   transition: background-color var(--motion-duration-base) var(--motion-easing-standard);
 }
-.prefs__btn::after { content: ""; position: absolute; inset: -4px; border-radius: inherit; }
 .prefs__btn:hover { background: var(--color-action-ghost-hover); }
+.prefs--labels { flex-wrap: wrap; gap: 4px 24px; margin: 24px -12px 0; }
+.prefs--labels .prefs__btn { padding-inline: 12px; border-radius: var(--radius-sm); }
+@media (max-width: 1023px) {
+  .page + .prefs { display: none; } /* they are in the menu */
+}
+/* Desktop: small, fixed bottom left, above everything but the header. */
+@media (min-width: 1024px) {
+  .prefs { position: fixed; left: 16px; bottom: 16px; z-index: 40; flex-direction: column; gap: 8px; }
+  .prefs__btn {
+    min-width: 36px; /* the hit area is 44 (::after), like the Toggle's 32 track in a 44 hit area */
+    min-height: 36px;
+    background: var(--color-bg-canvas);
+    color: var(--color-text-primary);
+    box-shadow: 0 0 0 1px var(--color-border-strong), var(--elevation-1); /* 3:1 edge on any ground (WCAG 1.4.11) */
+  }
+  .prefs__btn::after { content: ""; position: absolute; inset: -4px; border-radius: inherit; }
+}
 .mobile-menu {
   position: absolute;
   top: calc(100% + 8px);
@@ -471,7 +489,8 @@
 
 .card--photo { padding: 16px 16px 32px; }
 .card--photo > div:last-child { padding-inline: 16px; }
-.card--photo > .card--photo__art { position: relative; }
+.card--photo > .card--photo__art { position: relative; flex: 1; min-height: 300px; }
+.card--photo__img { position: absolute; inset: 0; }
 /* Text on a photo sits on a solid card */
 .card--photo__note { position: absolute; left: 12px; bottom: 12px; display: grid; gap: 10px; width: 216px; padding: 12px; border-radius: var(--radius-md); background: var(--color-bg-canvas); color: var(--color-text-secondary); }
 .card--photo__note .snip__confidence { grid-template-columns: 1fr; gap: 8px; }
@@ -484,10 +503,11 @@
   grid-template-columns: 1.618fr 1fr;
   gap: 56px;
   align-items: center;
+  min-height: 576px;
   padding: 16px 64px 16px 16px;
   overflow: hidden;
 }
-.story__photo { align-self: stretch; }
+.story__photo { align-self: stretch; min-height: 320px; }
 .story__copy { display: flex; flex-direction: column; align-items: flex-start; gap: 24px; padding-block: 40px; }
 .story__band { position: absolute; left: 0; right: 0; bottom: 0; }
 
@@ -740,6 +760,7 @@
   padding: 32px 0 32px 48px;
 }
 .intro__split > div { display: flex; flex-direction: column; gap: 20px; outline: none; }
+.intro__photo { min-height: 360px; }
 
 /* ---------- Contact ---------- */
 .contact {
@@ -846,7 +867,7 @@
 .auth__switch { display: flex; align-items: center; gap: 16px; }
 .auth__main { flex: 1; display: grid; place-items: center; outline: none; }
 .auth__foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 24px; padding-left: 40px; } /* clears the display buttons, fixed bottom left */
-.auth__foot > p { white-space: nowrap; }
+.auth__foot > p { white-space: nowrap; margin-right: auto; }
 .auth__foot ul { display: flex; flex-wrap: wrap; gap: 8px 24px; }
 .auth__foot .inline-link { display: inline-flex; align-items: center; min-height: 24px; } /* 2.5.8: 24px, spaced 24 */
 /* The photo stays put, top to bottom of the window, while a taller form panel scrolls beside it. */
@@ -953,12 +974,6 @@
 .legal__list { display: flex; flex-direction: column; gap: 6px; margin: 0; padding-left: 20px; }
 .legal__list li::marker { content: "·  "; }
 
-/* Small laptops: the copy column is too narrow beside a photo that keeps its shape, so the story stacks as on tablet */
-@media (min-width: 1024px) and (max-width: 1199px) {
-  .story { grid-template-columns: 1fr; padding: 16px 16px 40px; }
-  .story__copy { padding: 0 24px; }
-}
-
 /* ---------- Tablet ---------- */
 @media (max-width: 1023px) {
   .hero { min-height: 0; }
@@ -1025,6 +1040,8 @@
   .toc--fold .toc__link[aria-current] { background: var(--color-bg-canvas); } /* the fold is already bg-subtle */
   .auth { grid-template-columns: 1fr; }
   .auth__media { display: none; }
+  .auth__foot { padding-left: 0; } /* the display buttons are in this row */
+  .auth__foot .prefs { margin-left: -12px; } /* the icon, not its 44px target, sits on the panel's edge */
 }
 
 /* ---------- Mobile ---------- */
@@ -1033,7 +1050,7 @@
   .intro { padding: 80px 8px 8px; min-height: 0; }
   .site-header-wrap { padding: 8px 0 0; margin-bottom: calc(-72px - var(--gutter)); }
   .hero__copy { padding: 32px 8px 16px; gap: 24px; }
-  .hero__media { min-height: 300px; }
+  .hero__media { min-height: 380px; }
   .hero__chip { display: none; } /* the lead says the same; the photo needs the room */
   .hero__chat { inset: 16px 16px 84px; }
   .bento--row1 { grid-template-columns: 1fr; }
@@ -1059,6 +1076,7 @@
   .footer__legal { flex-direction: column; align-items: flex-start; }
   .intro__split { padding: 16px 8px; }
   .intro__center { padding: 48px 8px 56px; }
+  .intro__photo { min-height: 240px; }
   .contact { padding: 8px; }
   .contact__glass { margin-top: 100px; padding: 24px; }
   .form-card { padding: 24px 16px; }
@@ -1070,7 +1088,7 @@
   .auth__panel { padding: 16px; gap: 32px; }
   .auth__switch > .muted { display: none; } /* the pill says it on its own */
   .auth__main { place-items: start center; }
-  .auth__foot { flex-direction: column; align-items: flex-start; padding-left: 52px; }
+  .auth__foot { flex-direction: column; align-items: flex-start; }
 
   /* Plan comparison becomes stacked rows (no sideways scroll, 1.4.10) */
   .cmp thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
@@ -1215,7 +1233,7 @@ html[data-theme="dark"] .screen--phone .screen__glass { box-shadow: 0 0 0 1px va
   border-radius: var(--radius-lg);
   background: var(--color-bg-subtle);
 }
-.who__photo { border-radius: var(--radius-md); }
+.who__photo { aspect-ratio: 16 / 10; border-radius: var(--radius-md); }
 .who__text { display: flex; flex-direction: column; gap: 6px; padding: 20px 16px 16px; }
 .who__asks { margin-top: 6px; }
 /* page.tsx picks the columns and tall cards from the card count, so every row is full */
@@ -1223,12 +1241,12 @@ html[data-theme="dark"] .screen--phone .screen__glass { box-shadow: 0 0 0 1px va
   .who--3 { grid-template-columns: repeat(3, 1fr); }
   .who--4 { grid-template-columns: repeat(4, 1fr); }
   .who__item--tall { grid-row: span 2; }
-  .who__item--tall .who__photo { flex: 1; }
+  .who__item--tall .who__photo { flex: 1; aspect-ratio: auto; }
 }
 /* Two columns: the first card goes tall only when the count is odd */
 @media (min-width: 768px) and (max-width: 1199px) {
   .who__item:first-child:nth-last-child(odd) { grid-row: span 2; }
-  .who__item:first-child:nth-last-child(odd) .who__photo { flex: 1; }
+  .who__item:first-child:nth-last-child(odd) .who__photo { flex: 1; aspect-ratio: auto; }
 }
 
 /* ---------- Product flow ---------- */
@@ -1389,7 +1407,7 @@ html[data-theme="dark"] .screen--phone .screen__glass { box-shadow: 0 0 0 1px va
 @media (max-width: 767px) {
   .who { grid-template-columns: 1fr; }
   .who__item { display: grid; grid-template-columns: 112px 1fr; } /* photo beside the text, so the list stays short */
-  .who__photo { align-self: center; }
+  .who__photo { aspect-ratio: auto; }
   .who__text { justify-content: center; gap: 4px; padding: 12px 8px 12px 16px; }
   .flow__step { padding: 0 16px 16px; }
   .flow__stage { padding: 24px 16px; }
@@ -1432,7 +1450,8 @@ html[data-theme="dark"] .screen--phone .screen__glass { box-shadow: 0 0 0 1px va
 .intro--voice { padding-bottom: 24px; }
 .intro--voice .intro__center { padding-bottom: 48px; }
 .intro--voice .intro__center .t-body-lg { max-width: 620px; }
-.voice__photo { position: relative; align-self: center; width: min(1280px, 100% - 48px); }
+.voice__photo { position: relative; margin-inline: 24px; }
+.voice__photo .photo { min-height: max(480px, 33.4vw); } /* 480 up to 1440; taller on wider screens, or the two people lose their heads and hands */
 .voice__caption {
   position: absolute;
   right: 24px;
@@ -1489,7 +1508,8 @@ html[data-theme="dark"] .screen--phone .screen__glass { box-shadow: 0 0 0 1px va
   .word__term { font-size: 54px; line-height: 60px; } /* "Sayrinx" fits its card */
 }
 @media (max-width: 1023px) {
-  .voice__photo { width: calc(100% - 24px); }
+  .voice__photo { margin-inline: 12px; }
+  .voice__photo .photo { min-height: 380px; }
   .words { grid-template-columns: 1fr; gap: 8px; }
   .word { display: grid; grid-template-columns: 300px 1fr; grid-template-rows: auto 1fr; column-gap: 32px; min-height: 0; }
   .word__term { grid-column: 1; }
@@ -1506,7 +1526,8 @@ html[data-theme="dark"] .screen--phone .screen__glass { box-shadow: 0 0 0 1px va
 }
 @media (max-width: 767px) {
   .intro--voice .intro__center { padding-bottom: 32px; }
-  .voice__photo { width: 100%; }
+  .voice__photo { margin-inline: 0; }
+  .voice__photo .photo { min-height: 300px; }
   .voice__caption { position: static; width: auto; padding: 16px 8px; box-shadow: none; } /* under the photo, which is too small to share */
   .word { display: flex; gap: 4px; padding: 24px; }
   .word__term { font-size: 42px; line-height: 48px; } /* Heading/H1 on mobile */

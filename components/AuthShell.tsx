@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 import { Logo } from "./Logo";
 import { PhotoPlaceholder } from "./PhotoPlaceholder";
 import { PillLink } from "./Pill";
+import { Prefs } from "./Prefs";
 
 /** Log in, Sign up and Reset password (Figma 130:2734, 130:2923, 130:3129): a form panel with its own top bar and
     footer row, beside a 532px dark photo panel. No site nav or big footer: one primary action per screen. */
@@ -41,6 +42,7 @@ export function AuthShell({
           {children}
         </main>
         <footer className="auth__foot t-caption">
+          <Prefs />
           <p className="muted">© 2026 Sayrinx</p>
           <nav aria-label="Legal">
             <ul className="list-reset">
