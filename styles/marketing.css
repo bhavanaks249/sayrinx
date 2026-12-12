@@ -1493,7 +1493,7 @@ html[data-theme="dark"] .screen--phone .screen__glass { box-shadow: 0 0 0 1px va
   .voice__photo .photo { min-height: 300px; }
   .word { display: flex; gap: 4px; padding: 24px; }
   .word__term { font-size: 42px; line-height: 48px; } /* Heading/H1 on mobile */
-  .word__def { margin-top: 0 !important; padding-top: 20px; }
+  .word__def { align-self: stretch; margin-top: 0 !important; padding-top: 20px; }
   .lyre { padding: 8px; }
   .lyre__art { min-height: 260px; padding: 8px; }
   .lyre__copy { padding: 24px 16px 16px; }
