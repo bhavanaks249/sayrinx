@@ -272,6 +272,10 @@
   color: var(--n900);
   box-shadow: var(--elevation-2);
 }
+/* Narrow desktops: the text column fills its width, so the card stops short of it. */
+@media (max-width: 1279px) {
+  .chat-card { left: -24px; }
+}
 .chat-card__head {
   display: flex;
   align-items: center;
@@ -1104,18 +1108,23 @@
 .screen__caption { color: var(--color-text-secondary); }
 .on-dark .screen__caption { color: var(--color-text-on-inverse-secondary); }
 .on-dark .screen--desktop .screen__glass { box-shadow: 0 0 0 1px var(--color-overlay-hairline-on-inverse), 0 24px 48px rgb(0 0 0 / 40%); }
+/* The bezel and corners scale with the phone's width (280px, 200px or 140px), so small phones keep the same shape. */
+.screen--phone { container-type: inline-size; }
 .screen--phone .screen__glass {
   aspect-ratio: 390 / 800;
-  padding: 8px;
-  border-radius: 40px;
+  padding: 3cqw;
+  border-radius: 13cqw;
   background: var(--n900);
   overflow: hidden;
 }
+html[data-theme="dark"] .screen--phone .screen__glass { box-shadow: 0 0 0 1px var(--n700), var(--elevation-2); } /* the dark bezel needs an edge on a dark panel */
 .screen--phone .screen__img {
   height: 100%;
   object-fit: cover;
   object-position: top;
-  border-radius: 32px;
+  padding-top: 7cqw; /* the status bar's strip: keeps the logo and search button clear of the corners */
+  border-radius: 10cqw;
+  background-color: var(--n200); /* the screen's own ground */
 }
 .screen--widget .screen__glass { background: none; box-shadow: none; }
 .screen--widget .screen__img { filter: drop-shadow(0 24px 40px rgb(0 0 0 / 35%)); }
@@ -1343,7 +1352,8 @@
   .who { grid-template-columns: 1fr 1fr; }
   .flow__body { grid-template-columns: 1fr; gap: 24px; }
   .dash__grid { grid-template-columns: 1fr; }
-  .dash__side { position: static; display: grid; grid-template-columns: 200px 1fr; grid-template-rows: auto 1fr; column-gap: 24px; align-items: start; }
+  .dash__side { position: static; display: grid; grid-template-columns: 200px 1fr; grid-template-rows: 1fr 1fr; column-gap: 24px; align-items: start; }
+  .dash__side .t-h5 { align-self: end; } /* the text centres beside the phone */
   .dash__side .screen { grid-row: 1 / 3; margin: 0; }
   .dash__notes { grid-template-columns: 1fr; }
   .dash__notes li { flex-direction: row; gap: 16px; } /* full width again: icon back beside the text */
