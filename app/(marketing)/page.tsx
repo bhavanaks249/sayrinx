@@ -100,15 +100,15 @@ export default function Home() {
             <p className="hero__chip t-label-md">
               <span className="live-dot" aria-hidden="true" /> Trained on your site and docs
             </p>
-            <div className="chat-card" aria-label="Example conversation" role="group">
-              <p className="chat-card__head t-caption">
-                <AgentStar size={14} className="accent" /> Sayrinx · AI agent · replies in seconds
-              </p>
-              <p className="bubble bubble--visitor t-body-sm">
+            <div className="hero__chat" aria-label="Example conversation" role="group">
+              <p className="bubble hero__ask t-body-sm">
                 <span className="visually-hidden">Visitor said: </span>Do you deliver on Sundays?
               </p>
-              <p className="bubble bubble--bot t-body-sm">
-                <span className="visually-hidden">Sayrinx said: </span>Yes. Sundays 10am to 4pm, within 5 miles of the shop.
+              <p className="bubble bubble--bot hero__reply t-body-sm">
+                <AgentStar size={14} />
+                <span>
+                  <span className="visually-hidden">Sayrinx said: </span>Yes, 10am to 4pm.
+                </span>
               </p>
             </div>
             <div className="notch notch--bl notch--pill">

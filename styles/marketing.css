@@ -258,24 +258,18 @@
   background: var(--p400);
 }
 .live-dot--ok { background: var(--color-feedback-success); }
-.chat-card {
+/* Two small bubbles pinned to opposite corners, so the middle of the photo stays clear for the person in it. */
+.hero__chat {
   position: absolute;
-  top: 42%;
-  left: -96px;
-  width: min(340px, 90%);
+  inset: 26% 16px 100px; /* below the chip, above the demo button's notch */
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  padding: 16px;
-  border-radius: var(--radius-lg);
-  background: var(--n100);
-  color: var(--n900);
-  box-shadow: var(--elevation-2);
+  justify-content: space-between;
 }
-/* Narrow desktops: the text column fills its width, so the card stops short of it. */
-@media (max-width: 1279px) {
-  .chat-card { left: -24px; }
-}
+.hero__chat .bubble { box-shadow: var(--elevation-2); }
+.hero__ask { align-self: flex-end; background: var(--n100); color: var(--n900); border-bottom-right-radius: 4px; }
+.hero__reply { display: flex; align-items: center; gap: 8px; margin-left: -56px; } /* straddles the photo's edge, in the column gap */
+.hero__reply .agent-star { flex: none; color: var(--p600); }
 .chat-card__head {
   display: flex;
   align-items: center;
@@ -299,7 +293,7 @@
   color: var(--n900); /* always on light orange, in either theme */
   border-bottom-left-radius: 4px;
 }
-.hero__tab { left: 22%; }
+.hero__tab { left: 22%; white-space: nowrap; }
 
 /* ---------- Photo placeholder ---------- */
 .photo {
@@ -475,7 +469,7 @@
   padding: 16px 32px 16px 16px;
 }
 .card--split > div { justify-content: center; gap: 12px; }
-.card--split > .card--split__art { position: relative; align-items: center; padding: 24px; border-radius: var(--radius-lg); background: var(--p100); color: var(--p600); }
+.card--split > .card--split__art { position: relative; align-items: center; min-height: 200px; padding: 24px; border-radius: var(--radius-lg); background: var(--p100); color: var(--p600); }
 .card--split__art .snip__confidence { position: absolute; inset: auto 24px 24px; grid-template-columns: 1fr; gap: 8px; color: var(--n700); }
 .card--split__art .snip__meter { background: var(--n100); } /* the panel stays light orange in either theme */
 
@@ -964,7 +958,7 @@
   .contact { grid-template-columns: 1fr; }
   .hero__copy { padding: 40px 24px 24px; }
   .hero__media { min-height: 440px; margin-bottom: 64px; }
-  .chat-card { left: 16px; top: auto; bottom: 88px; }
+  .hero__reply { margin-left: 0; }
   .hero__tab { left: 50%; transform: translateX(-50%); }
   .bento--row1 { grid-template-columns: 1fr 1fr; }
   .bento--row1 .card--light { grid-column: 1 / -1; min-height: 280px; }
@@ -1029,7 +1023,8 @@
   .site-header-wrap { padding: 8px 0 0; margin-bottom: calc(-72px - var(--gutter)); }
   .hero__copy { padding: 32px 8px 16px; gap: 24px; }
   .hero__media { min-height: 380px; }
-  .chat-card { left: 8px; right: 8px; width: auto; }
+  .hero__chip { display: none; } /* the lead says the same; the photo needs the room */
+  .hero__chat { inset: 16px 16px 84px; }
   .bento--row1 { grid-template-columns: 1fr; }
   .bento--row1 .card,
   .bento--row1 .card--light { min-height: 240px; }
@@ -1037,7 +1032,6 @@
   .card--media { min-height: 360px; padding: 8px; }
   .card--split { grid-template-columns: 1fr; padding: 8px 8px 24px; }
   .card--split > div { padding: 0 16px; }
-  .card--split > .card--split__art { min-height: 200px; }
   .story { padding: 8px 8px 32px; gap: 24px; }
   .story__copy { padding: 0 8px; }
   .steps__head { flex-direction: column; align-items: flex-start; }
@@ -1098,13 +1092,16 @@
 
 /* ---------- Screen frame ---------- */
 .screen { position: relative; display: flex; flex-direction: column; gap: 10px; margin: 0; }
+/* The margin is 0.3 of the corner radius: just enough (1 - 1/√2) that the rounded corner never reaches the picture. */
 .screen__glass {
+  --screen-r: var(--radius-lg);
   position: relative;
-  border-radius: var(--radius-lg);
-  background: var(--n200);
+  padding: calc(var(--screen-r) * 0.3);
+  border-radius: var(--screen-r);
+  background: var(--n200); /* the screens' own ground, so the margin reads as part of the picture */
   box-shadow: 0 0 0 1px rgb(19 19 19 / 8%), var(--elevation-2);
 }
-.screen__img { display: block; width: 100%; height: auto; border-radius: inherit; }
+.screen__img { display: block; width: 100%; height: auto; }
 .screen__caption { color: var(--color-text-secondary); }
 .on-dark .screen__caption { color: var(--color-text-on-inverse-secondary); }
 .on-dark .screen--desktop .screen__glass { box-shadow: 0 0 0 1px var(--color-overlay-hairline-on-inverse), 0 24px 48px rgb(0 0 0 / 40%); }
@@ -1126,7 +1123,7 @@ html[data-theme="dark"] .screen--phone .screen__glass { box-shadow: 0 0 0 1px va
   border-radius: 10cqw;
   background-color: var(--n200); /* the screen's own ground */
 }
-.screen--widget .screen__glass { background: none; box-shadow: none; }
+.screen--widget .screen__glass { padding: 0; background: none; box-shadow: none; }
 .screen--widget .screen__img { filter: drop-shadow(0 24px 40px rgb(0 0 0 / 35%)); }
 
 /* ---------- Hotspot ---------- */
@@ -1371,6 +1368,7 @@ html[data-theme="dark"] .screen--phone .screen__glass { box-shadow: 0 0 0 1px va
   .flow__stage { padding: 24px 16px; }
   .dash__grid { grid-template-columns: 1fr; }
   .dash__side { grid-template-columns: 140px 1fr; column-gap: 16px; }
+  .screen__glass { --screen-r: var(--radius-md); }
   .hotspot { display: none; } /* too small to aim at; the same text is in the list below */
   .pipeline { grid-template-columns: 1fr; }
   .pipe { min-height: 0; }
@@ -1517,3 +1515,20 @@ html[data-theme="dark"] .screen--phone .screen__glass { box-shadow: 0 0 0 1px va
 .snip__meter { position: relative; height: 6px; border-radius: var(--radius-full); background: var(--color-bg-canvas); }
 .snip__meter-fill { position: absolute; inset: 0 auto 0 0; border-radius: inherit; background: var(--n500); }
 .snip__meter-line { position: absolute; top: -4px; bottom: -4px; width: 2px; border-radius: 1px; background: var(--p500); }
+
+/* Below desktop these cards span the full width, so their illustrations do too. On tablets the snippet cards
+   put the illustration beside the text. */
+@media (max-width: 1023px) {
+  .snip,
+  .shot { max-width: none; }
+}
+@media (min-width: 768px) and (max-width: 1023px) {
+  .bento--row1 .card--light,
+  .promises > :last-child {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    align-items: center;
+    gap: 32px;
+    min-height: 0;
+  }
+}
