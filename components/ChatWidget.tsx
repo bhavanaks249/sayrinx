@@ -11,7 +11,7 @@ export function ChatWidget() {
     <div
       className="widget"
       role="img"
-      aria-label="The Sayrinx chat window: a visitor asks whether the shop delivers on Sundays, and Sayrinx answers with the hours and a link to the delivery policy."
+      aria-label="The Sayrinx chat window: a visitor asks an insurance company whether it is open on Sunday, and Sayrinx answers with the hours and links to the opening hours page."
     >
       <div className="widget__head on-dark">
         <span className="widget__avatar">
@@ -27,12 +27,12 @@ export function ChatWidget() {
       <FeatherBand />
       <div className="widget__body">
         <p className="widget__day t-caption">Today</p>
-        <p className="bubble bubble--bot t-body-sm">Hi, I’m Sayrinx, an AI assistant for this shop. Ask me about delivery, returns or opening hours.</p>
-        <p className="bubble bubble--visitor t-body-sm">Do you deliver on Sundays?</p>
-        <p className="bubble bubble--bot t-body-sm">Yes. Sundays 10am to 4pm, within 5 miles of the shop.</p>
-        <p className="widget__source t-caption">From: Delivery policy</p>
+        <p className="bubble bubble--bot t-body-sm">Hi, I’m Sayrinx, an AI assistant. Ask me about policies, claims or opening hours.</p>
+        <p className="bubble bubble--visitor t-body-sm">Are you open on Sunday?</p>
+        <p className="bubble bubble--bot t-body-sm">Yes. Our branches open 10am to 4pm, and the claims line runs all day.</p>
+        <p className="widget__source t-caption">From: Opening hours</p>
         <p className="widget__replies">
-          <span className="t-label-md">Delivery area</span>
+          <span className="t-label-md">Find a branch</span>
           <span className="t-label-md">Talk to a person</span>
         </p>
         <p className="widget__input t-body-sm">

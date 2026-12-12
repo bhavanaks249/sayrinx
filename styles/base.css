@@ -252,6 +252,8 @@ a {
   --pill-face-hover: var(--color-action-ghost-hover);
   --pill-face-pressed: var(--color-action-ghost-pressed);
   --pill-label: var(--color-text-primary);
+  --pill-disc: var(--color-action-secondary); /* flips with the theme: dark disc on light, light disc on dark */
+  --pill-glyph: var(--color-action-on-secondary);
   --pill-lip: transparent;
   outline: 1.5px solid var(--color-text-primary);
   outline-offset: -1.5px;

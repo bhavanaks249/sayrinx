@@ -1,4 +1,8 @@
 import type { Metadata } from "next";
+import accessLaptop from "@/assets/photos/access-laptop-axYZum3rdMY.webp";
+import accessLaptopSmall from "@/assets/photos/small/access-laptop-axYZum3rdMY.webp";
+import counterChat from "@/assets/photos/counter-chat-yzBq962g-ng.webp";
+import counterChatSmall from "@/assets/photos/small/counter-chat-yzBq962g-ng.webp";
 import { CtaPanel } from "@/components/CtaPanel";
 import { Header } from "@/components/Header";
 import { Icon } from "@/components/Icon";
@@ -47,7 +51,7 @@ export default function BehindTheVoice() {
           </p>
         </div>
         <div className="voice__photo">
-          <PhotoPlaceholder brief="Shop owner mid-sentence with a customer across the counter. Warm, natural light. The human voice Sayrinx stands in for." />
+          <PhotoPlaceholder photo={counterChat} small={counterChatSmall} sizes="100vw" focus="50% 38%" alt="Café worker facing a customer across the counter." />
           <p className="voice__caption">
             <strong className="t-h5">say + syrinx</strong>
             <span className="t-body-sm muted">A syrinx is how a bird sings.</span>
@@ -174,7 +178,7 @@ export default function BehindTheVoice() {
       </section>
 
       <section className="panel story" aria-labelledby="access-title">
-        <PhotoPlaceholder brief="Customer using the chat their own way, with large text or a keyboard. Show the person first, the screen second." className="story__photo" />
+        <PhotoPlaceholder photo={accessLaptop} small={accessLaptopSmall} focus="6% 10%" alt="Older man in glasses working on a laptop at a desk by the window." className="story__photo" />
         <div className="story__copy">
           <h2 id="access-title" className="t-h2">
             Built so everyone can be heard

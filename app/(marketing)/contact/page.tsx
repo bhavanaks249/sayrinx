@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import replyDesk from "@/assets/photos/reply-desk-SnV63oz7D0M.webp";
+import replyDeskSmall from "@/assets/photos/small/reply-desk-SnV63oz7D0M.webp";
 import { ContactForm } from "@/components/ContactForm";
 import { Header } from "@/components/Header";
 import { Icon, type IconName } from "@/components/Icon";
@@ -44,7 +46,7 @@ export default function Contact() {
               : most answers are already there.
             </p>
           </div>
-          <PhotoPlaceholder brief="Teammate replying to a customer: focused, unposed, no headset. Crop close." className="intro__photo" />
+          <PhotoPlaceholder photo={replyDesk} small={replyDeskSmall} focus="80% 40%" alt="Woman reading her laptop screen at a desk beside a window." className="intro__photo" />
         </div>
       </section>
 

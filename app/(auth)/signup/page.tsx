@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import photo from "@/assets/photos/signup-bakery-b5kN9ClBRNU.webp";
 import { AuthShell } from "@/components/AuthShell";
 import { SignupForm } from "@/components/AuthForms";
 
@@ -12,7 +13,8 @@ export default function Signup() {
     <AuthShell
       prompt="Have an account?"
       switchTo={{ href: "/login", label: "Log in" }}
-      brief="Owner at work in their own space, mid-moment. Keep the larger side calm."
+      photo={photo}
+      alt="Bakery owner behind her counter, looking over the pastries on display."
       card={{ title: "Live in minutes", body: "Add your site, paste one line of code, then fine-tune any time." }}
     >
       <SignupForm />

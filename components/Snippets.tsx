@@ -11,10 +11,10 @@ export function ChatSnippet() {
       <p className="chat-card__head t-caption">
         <AgentStar size={14} /> Sayrinx · AI agent
       </p>
-      <p className="bubble bubble--visitor t-body-sm">What time do you close on Saturday?</p>
-      <p className="bubble bubble--bot t-body-sm">We’re open until 5pm on Saturdays. Want directions?</p>
+      <p className="bubble bubble--visitor t-body-sm">When do applications close?</p>
+      <p className="bubble bubble--bot t-body-sm">On 31 March at 5pm. Want the application guide?</p>
       <p className="snip__meta t-caption">
-        <Icon name="clock" /> Answered in 1.8 s <span className="snip__sep" /> <Icon name="link" /> Opening hours
+        <Icon name="clock" /> Answered in 1.8 s <span className="snip__sep" /> <Icon name="link" /> Application guide
       </p>
     </div>
   );
@@ -55,9 +55,9 @@ export function DayDial() {
 /** "Answers in your words": the three kinds of source, with the one this answer came from marked. */
 export function SourcesSnippet() {
   const sources = [
-    { icon: "globe" as const, name: "yoursite.com/returns" },
-    { icon: "docs" as const, name: "Returns policy.pdf", used: true },
-    { icon: "book" as const, name: "FAQ · Refunds" },
+    { icon: "globe" as const, name: "yourcollege.com/admissions" },
+    { icon: "docs" as const, name: "Course guide 2026.pdf", used: true },
+    { icon: "book" as const, name: "FAQ · Term dates" },
   ];
   return (
     <div className="snip" aria-hidden="true">
@@ -78,7 +78,7 @@ export function SourcesSnippet() {
 export function HandoffSnippet() {
   return (
     <div className="snip" aria-hidden="true">
-      <p className="bubble bubble--visitor t-body-sm">Can I change the address on my order?</p>
+      <p className="bubble bubble--visitor t-body-sm">Can I defer my place until next year?</p>
       <div className="snip__handoff t-caption">
         <span className="snip__who">
           <AgentStar size={14} /> Sayrinx
@@ -105,7 +105,7 @@ export function HonestSnippet() {
 /** How sure Sayrinx is (the fill) against the level you set (the orange line). */
 export function ConfidenceMeter() {
   return (
-    <div className="snip__confidence t-caption">
+    <div className="snip__confidence t-caption" aria-hidden="true">
       <span>Confidence</span>
       <span className="snip__meter">
         <span className="snip__meter-fill" style={{ width: "38%" }} />

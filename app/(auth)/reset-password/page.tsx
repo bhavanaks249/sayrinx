@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import photo from "@/assets/photos/reset-laptop-DgoyKNgPiFQ.webp";
 import { AuthShell } from "@/components/AuthShell";
 import { ResetForm } from "@/components/AuthForms";
 
@@ -9,7 +10,8 @@ export default function ResetPassword() {
     <AuthShell
       prompt="Remembered it?"
       switchTo={{ href: "/login", label: "Log in" }}
-      brief="Hands on a laptop or phone in an everyday setting. Close crop, natural light."
+      photo={photo}
+      alt="Close-up of hands typing on a laptop."
     >
       <ResetForm />
     </AuthShell>

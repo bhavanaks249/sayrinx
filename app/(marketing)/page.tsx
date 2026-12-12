@@ -1,5 +1,25 @@
 import Link from "next/link";
-import Image from "next/image";
+import Image, { type StaticImageData } from "next/image";
+import heroPhone from "@/assets/photos/hero-phone-eL4xIEuHzzk.webp";
+import heroPhoneSmall from "@/assets/photos/small/hero-phone-eL4xIEuHzzk.webp";
+import teamScreen from "@/assets/photos/team-screen-Y32qbykD69g.webp";
+import teamScreenSmall from "@/assets/photos/small/team-screen-Y32qbykD69g.webp";
+import supportTeam from "@/assets/photos/support-team-YDWdxElP3XI.webp";
+import supportTeamSmall from "@/assets/photos/small/support-team-YDWdxElP3XI.webp";
+import whoEducation from "@/assets/photos/who-education-ukDFRP2RNA0.webp";
+import whoEducationSmall from "@/assets/photos/small/who-education-ukDFRP2RNA0.webp";
+import whoHotels from "@/assets/photos/who-hotels-yIcm3DWRz-c.webp";
+import whoHotelsSmall from "@/assets/photos/small/who-hotels-yIcm3DWRz-c.webp";
+import whoInsurance from "@/assets/photos/who-insurance-K0c8ko3e6AA.webp";
+import whoInsuranceSmall from "@/assets/photos/small/who-insurance-K0c8ko3e6AA.webp";
+import whoShops from "@/assets/photos/who-shops-k63Or81F8-M.webp";
+import whoShopsSmall from "@/assets/photos/small/who-shops-k63Or81F8-M.webp";
+import whoSoftware from "@/assets/photos/who-software-tdz9pb_ScG8.webp";
+import whoSoftwareSmall from "@/assets/photos/small/who-software-tdz9pb_ScG8.webp";
+import whoTrades from "@/assets/photos/who-trades--0-kl1BjvFc.webp";
+import whoTradesSmall from "@/assets/photos/small/who-trades--0-kl1BjvFc.webp";
+import whoHospitals from "@/assets/photos/who-hospitals-i8dHi584lFs.webp";
+import whoHospitalsSmall from "@/assets/photos/small/who-hospitals-i8dHi584lFs.webp";
 import knowledgeSources from "@/assets/screens/knowledge-sources.png";
 import overview from "@/assets/screens/overview.png";
 import overviewMobile from "@/assets/screens/overview-mobile.png";
@@ -26,17 +46,25 @@ const steps = [
 ];
 
 const facts: { icon: IconName; title: string; body: string }[] = [
-  { icon: "chat", title: "Answers the everyday", body: "Delivery, opening hours, prices and policies." },
+  { icon: "chat", title: "Answers the everyday", body: "Prices, accounts, opening hours and policies." },
   { icon: "shield", title: "Never guesses", body: "If your content doesn’t say, it brings in your team." },
   { icon: "pen", title: "One line to install", body: "Paste it into your site. No developer needed." },
 ];
 
-const audiences: { icon: IconName; who: string; asks: string }[] = [
-  { icon: "bag", who: "Shops and online stores", asks: "Do you ship to Ireland?" },
-  { icon: "calendar", who: "Clinics, salons and studios", asks: "Are you open on bank holidays?" },
-  { icon: "pin", who: "Local services and trades", asks: "Do you cover my postcode?" },
-  { icon: "laptop", who: "Software and service teams", asks: "How do I reset my password?" },
+// Add or remove cards freely: the grid below adapts. Keep the card with an upright photo first, since the first goes tall.
+const audiences: { photo: StaticImageData; small: StaticImageData; focus: string; alt: string; who: string; includes: string; asks: string }[] = [
+  { photo: whoSoftware, small: whoSoftwareSmall, focus: "78% 30%", alt: "Colleague leaning in to help a developer at his laptop, with a planning board behind them.", who: "Software and IT", includes: "Learning systems, internship platforms and IT support", asks: "How do I reset my password?" },
+  { photo: whoEducation, small: whoEducationSmall, focus: "30% 50%", alt: "Tutor helping a student with her work on a laptop.", who: "Schools and colleges", includes: "Schools, universities and training centres", asks: "When does the new term start?" },
+  { photo: whoInsurance, small: whoInsuranceSmall, focus: "62% 50%", alt: "Adviser showing a client something on a tablet at a meeting table.", who: "Insurance companies", includes: "Insurers and brokers", asks: "How do I make a claim?" },
+  { photo: whoHospitals, small: whoHospitalsSmall, focus: "8% 20%", alt: "Two hospital staff checking something together on a tablet.", who: "Hospitals and clinics", includes: "Hospitals, clinics and dentists", asks: "What are the visiting hours?" },
+  { photo: whoShops, small: whoShopsSmall, focus: "50% 50%", alt: "Online seller checking her phone beside parcels ready to post.", who: "Shops and online stores", includes: "High street, online or both", asks: "Do you ship to Ireland?" },
+  { photo: whoTrades, small: whoTradesSmall, focus: "38% 50%", alt: "Electrician in a hard hat working on a meter.", who: "Local trades and services", includes: "Electricians, plumbers and salons", asks: "Do you cover my area?" },
+  { photo: whoHotels, small: whoHotelsSmall, focus: "56% 50%", alt: "Guest checking in at a hotel reception desk.", who: "Hotels and travel", includes: "Hotels, venues and tour operators", asks: "What time is check-in?" },
 ];
+// Desktop grid with no gaps for any count from 5: 4 columns when 4 (or 4 plus one tall card) divides evenly, otherwise 3.
+// 5: 3 columns, 1 tall. 6: 3 + 3. 7: 4 columns, 1 tall. 8: 4 + 4. 9: 3 + 3 + 3. 10: 3 columns, 2 tall.
+const whoCols = audiences.length % 4 === 0 || audiences.length % 4 === 3 ? 4 : 3;
+const whoTall = (whoCols - (audiences.length % whoCols)) % whoCols;
 
 const dashNotes = [
   { x: 48, y: 24, side: "right" as const, title: "Answered by Sayrinx", body: "The share of today’s conversations Sayrinx finished on its own." },
@@ -94,7 +122,9 @@ export default function Home() {
           <div className="hero__media">
             <PhotoPlaceholder
               tone="dark"
-              brief="Customer on their phone at the moment the answer lands. Close crop, natural light."
+              photo={heroPhone}
+              small={heroPhoneSmall}
+              alt="Woman smiling at her phone at a café table."
               className="hero__photo"
             />
             <p className="hero__chip t-label-md">
@@ -102,12 +132,12 @@ export default function Home() {
             </p>
             <div className="hero__chat" aria-label="Example conversation" role="group">
               <p className="bubble hero__ask t-body-sm">
-                <span className="visually-hidden">Visitor said: </span>Do you deliver on Sundays?
+                <span className="visually-hidden">Visitor said: </span>Are you open on Sunday?
               </p>
               <p className="bubble bubble--bot hero__reply t-body-sm">
                 <AgentStar size={14} />
                 <span>
-                  <span className="visually-hidden">Sayrinx said: </span>Yes, 10am to 4pm.
+                  <span className="visually-hidden">Sayrinx said: </span>Yes, all 40 branches, 10 to 4.
                 </span>
               </p>
             </div>
@@ -125,7 +155,7 @@ export default function Home() {
 
       <Marquee
         label="What Sayrinx learns from"
-        items={["Your website", "Help centre", "PDF guides", "Product FAQs", "Returns policies", "Opening hours", "Delivery info"]}
+        items={["Your website", "Help centre", "PDF guides", "Product FAQs", "Policy documents", "Opening hours", "Course guides"]}
       />
 
       {/* Meet the agent */}
@@ -158,19 +188,25 @@ export default function Home() {
       <section className="panel" aria-labelledby="who-title">
         <header className="split-head">
           <h2 id="who-title" className="t-h1">
-            Who it’s for <span className="tt-second">small teams, same questions</span>
+            Who it’s for <span className="tt-second">any team, same questions</span>
           </h2>
           <p className="t-body-lg muted">If your team answers the same questions every day, Sayrinx can take them first.</p>
         </header>
-        <ul className="who list-reset">
-          {audiences.map((a) => (
-            <li key={a.who} className="who__item">
-              <span className="icon-tile">
-                <Icon name={a.icon} />
-              </span>
-              <div>
+        <ul className={`who who--${whoCols} list-reset`}>
+          {audiences.map((a, i) => (
+            <li key={a.who} className={`who__item${i < whoTall ? " who__item--tall" : ""}`}>
+              <PhotoPlaceholder
+                photo={a.photo}
+                small={a.small}
+                sizes="(max-width: 767px) 112px, (max-width: 1199px) 50vw, 33vw"
+                focus={a.focus}
+                alt={a.alt}
+                className="who__photo"
+              />
+              <div className="who__text">
                 <h3 className="t-h5">{a.who}</h3>
-                <p className="t-body-sm muted">
+                <p className="t-body-sm muted">{a.includes}</p>
+                <p className="t-body-sm who__asks">
                   <span className="visually-hidden">Their visitors ask: </span>“{a.asks}”
                 </p>
               </div>
@@ -228,14 +264,25 @@ export default function Home() {
             </div>
           </NotchCard>
 
-          <article className="card card--light card--split">
-            <div className="card--split__art" aria-hidden="true">
-              <AgentStar size={72} />
-              <ConfidenceMeter />
+          <article className="card card--light card--photo">
+            <div className="card--photo__art">
+              <PhotoPlaceholder
+                photo={supportTeam}
+                small={supportTeamSmall}
+                focus="60% 20%"
+                alt="Two support teammates working through a question together on one laptop."
+                className="card--photo__img"
+              />
+              <div className="card--photo__note t-caption" aria-hidden="true">
+                <ConfidenceMeter />
+                <span className="card--photo__handoff">
+                  <Icon name="team" size={16} /> Passed to your team
+                </span>
+              </div>
             </div>
             <div>
-              <h3 className="t-h4">You decide how sure is sure</h3>
-              <p className="t-body-lg muted">
+              <h3 className="t-h4">You set when your team steps in</h3>
+              <p className="t-body-sm muted">
                 Sayrinx checks its confidence before every reply. Below the level you set, it passes the chat to your team instead of guessing.
               </p>
             </div>
@@ -269,7 +316,7 @@ export default function Home() {
             <div className="dash__main">
               <ScreenFrame
                 src={overview}
-                alt="Dashboard overview: 1,284 conversations today, 86% answered by Sayrinx, 42 handed to the team, a 4 second median first reply, and the latest conversations with their status."
+                alt="Dashboard overview: 12,840 conversations today, 86% answered by Sayrinx, 1,798 handed to the team, a 4 second median first reply, and the latest conversations with their status."
                 caption="Sample screen. Names and figures are examples."
               >
                 {dashNotes.map((n) => (
@@ -349,18 +396,21 @@ export default function Home() {
       {/* Story */}
       <section className="panel story" aria-labelledby="story-title">
         <PhotoPlaceholder
-          brief="Owner at work in their own shop: busy hands, a glance at the phone. Keep the moment where the golden spiral closes."
+          photo={teamScreen}
+          small={teamScreenSmall}
+          focus="73% 10%"
+          alt="Four colleagues gathered around one computer screen in an office."
           className="story__photo"
         />
         <div className="story__copy">
           <h2 id="story-title" className="t-h2">
-            Made for the people <span className="tt-second">who run the place</span>
+            Made for the people <span className="tt-second">who do the answering</span>
           </h2>
           <p className="muted">
-            You know your customers. Sayrinx learns from your own pages and answers in your words, so the shop keeps talking while your hands are busy.
+            Whether support is one person or a whole department, Sayrinx learns from your own pages and answers in your words. Your team keeps its time for the questions that need a person.
           </p>
           <ul className="checklist list-reset">
-            {["Answers from your own site, docs and FAQs", "Hands over to you when a person is needed", "Says so when it does not know"].map((t) => (
+            {["Answers from your own site, docs and FAQs", "Hands over to your team when a person is needed", "Says so when it does not know"].map((t) => (
               <li key={t}>
                 <span className="check-chip" aria-hidden="true">
                   <Icon name="check" />

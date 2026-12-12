@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import photo from "@/assets/photos/office-desks-nFLmPAf9dVc.webp";
 import { AuthShell } from "@/components/AuthShell";
 import { LoginForm } from "@/components/AuthForms";
 
@@ -9,7 +10,8 @@ export default function Login() {
     <AuthShell
       prompt="New to Sayrinx?"
       switchTo={{ href: "/signup", label: "Start free trial" }}
-      brief="Teammate at their desk picking up a conversation Sayrinx handed over. Calm and focused, natural light."
+      photo={photo}
+      alt="Woman working at a computer beside her colleagues in a bright office."
       card={{ title: "Answers in seconds", body: "Your customers stop waiting. Your team stops repeating." }}
     >
       <LoginForm />

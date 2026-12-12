@@ -1,19 +1,36 @@
+import Image, { type StaticImageData } from "next/image";
 import { Icon } from "./Icon";
 
-// shortcut: grey box with the shoot brief from Figma; replace with next/image once real photos exist.
+// shortcut: stock photos (Unsplash, photo ID at the end of each filename); swap the files and their alt text once real photos exist.
+// Make new ones with design/grade-photo.py.
+// Without a photo it is a grey box, hidden from screen readers.
 export function PhotoPlaceholder({
-  brief,
+  photo,
+  small,
+  sizes = "(max-width: 1023px) 100vw, 60vw",
+  focus = "50% 50%",
+  alt = "",
   tone = "light",
   className,
 }: {
-  brief: string;
+  photo?: StaticImageData;
+  small?: StaticImageData; // the same photo, narrower. A static export has no image server to make one
+  sizes?: string;
+  focus?: string; // object-position: the part that stays in frame whatever shape the box is
+  alt?: string;
   tone?: "light" | "dark";
   className?: string;
 }) {
   return (
-    <div className={`photo photo--${tone} ${className ?? ""}`} aria-hidden="true">
-      <Icon name="user" />
-      <p className="t-caption">{brief}</p>
+    <div className={`photo photo--${tone} ${className ?? ""}`}>
+      {photo ? (
+        <picture>
+          {small && <source srcSet={`${small.src} ${small.width}w, ${photo.src} ${photo.width}w`} sizes={sizes} />}
+          <Image src={photo} alt={alt} fill placeholder="blur" className="photo__img" style={{ objectPosition: focus }} />
+        </picture>
+      ) : (
+        <Icon name="user" />
+      )}
     </div>
   );
 }

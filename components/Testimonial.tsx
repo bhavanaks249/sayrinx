@@ -67,7 +67,7 @@ export function Testimonial() {
           </button>
         </div>
       </div>
-      <PhotoPlaceholder tone="dark" brief="Customer photo" className="testimonial__photo" />
+      <PhotoPlaceholder tone="dark" className="testimonial__photo" />
     </section>
   );
 }

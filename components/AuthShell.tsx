@@ -1,3 +1,4 @@
+import type { StaticImageData } from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { Logo } from "./Logo";
@@ -9,13 +10,15 @@ import { PillLink } from "./Pill";
 export function AuthShell({
   prompt,
   switchTo,
-  brief,
+  photo,
+  alt,
   card,
   children,
 }: {
   prompt: string;
   switchTo: { href: string; label: string };
-  brief: string;
+  photo: StaticImageData;
+  alt: string;
   card?: { title: string; body: string };
   children: ReactNode;
 }) {
@@ -59,7 +62,7 @@ export function AuthShell({
         </footer>
       </div>
       <div className="auth__media">
-        <PhotoPlaceholder brief={brief} tone="dark" className="auth__photo" />
+        <PhotoPlaceholder photo={photo} alt={alt} tone="dark" className="auth__photo" />
         {card && (
           // Text on a photo always sits on a solid card (handoff "Text on photos and patterns").
           <div className="auth__card" aria-hidden="true">

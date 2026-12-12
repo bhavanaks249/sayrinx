@@ -30,7 +30,7 @@ const steps: Step[] = [
       { icon: "alert", title: "Shows the gaps", body: "Questions it couldn’t answer are listed for you to fill." },
     ],
     screen: knowledge,
-    alt: "Knowledge screen: 12 sources and 348 pages learned, 94% of answers with a source, and a list of questions without an answer.",
+    alt: "Knowledge screen: 48 sources and 2,746 pages learned, 94% of answers with a source, and a list of questions without an answer.",
   },
   {
     id: "answer",
@@ -54,7 +54,7 @@ const steps: Step[] = [
       { icon: "user", title: "One-click takeover", body: "The visitor is told a person is on the way." },
     ],
     screen: conversations,
-    alt: "Conversations screen: Sayrinx was unsure whether an order address can change after shipping, so it handed the chat to the team. A Take over button waits at the bottom.",
+    alt: "Conversations screen: Sayrinx was unsure whether a newly qualified driver is covered, so it handed the chat to the team. A Take over button waits at the bottom.",
   },
 ];
 

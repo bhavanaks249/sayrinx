@@ -297,19 +297,18 @@
 
 /* ---------- Photo placeholder ---------- */
 .photo {
+  position: relative;
+  overflow: hidden;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 8px;
-  padding: 24px;
-  text-align: center;
   background: var(--color-bg-muted);
   color: var(--color-text-secondary);
   border-radius: var(--radius-lg);
 }
-.photo p { max-width: 320px; }
 .photo--dark { background: var(--n800); color: var(--n400); }
+.photo__img { object-fit: cover; }
 
 /* ---------- Marquee ---------- */
 .marquee {
@@ -462,16 +461,15 @@
   color: var(--n100);
 }
 
-.card--split {
-  display: grid;
-  grid-template-columns: 200px 1fr;
-  gap: 32px;
-  padding: 16px 32px 16px 16px;
-}
-.card--split > div { justify-content: center; gap: 12px; }
-.card--split > .card--split__art { position: relative; align-items: center; min-height: 200px; padding: 24px; border-radius: var(--radius-lg); background: var(--p100); color: var(--p600); }
-.card--split__art .snip__confidence { position: absolute; inset: auto 24px 24px; grid-template-columns: 1fr; gap: 8px; color: var(--n700); }
-.card--split__art .snip__meter { background: var(--n100); } /* the panel stays light orange in either theme */
+.card--photo { padding: 16px 16px 32px; }
+.card--photo > div:last-child { padding-inline: 16px; }
+.card--photo > .card--photo__art { position: relative; flex: 1; min-height: 300px; }
+.card--photo__img { position: absolute; inset: 0; }
+/* Text on a photo sits on a solid card */
+.card--photo__note { position: absolute; left: 12px; bottom: 12px; display: grid; gap: 10px; width: 216px; padding: 12px; border-radius: var(--radius-md); background: var(--color-bg-canvas); color: var(--color-text-secondary); }
+.card--photo__note .snip__confidence { grid-template-columns: 1fr; gap: 8px; }
+.card--photo__note .snip__meter { background: var(--color-bg-muted); }
+.card--photo__handoff { display: flex; align-items: center; gap: 8px; color: var(--color-text-primary); }
 
 /* ---------- Story ---------- */
 .story {
@@ -1030,8 +1028,7 @@
   .bento--row1 .card--light { min-height: 240px; }
   .card { padding: 24px; }
   .card--media { min-height: 360px; padding: 8px; }
-  .card--split { grid-template-columns: 1fr; padding: 8px 8px 24px; }
-  .card--split > div { padding: 0 16px; }
+  .card--photo { padding: 8px 8px 24px; }
   .story { padding: 8px 8px 32px; gap: 24px; }
   .story__copy { padding: 0 8px; }
   .steps__head { flex-direction: column; align-items: flex-start; }
@@ -1198,18 +1195,29 @@ html[data-theme="dark"] .screen--phone .screen__glass { box-shadow: 0 0 0 1px va
 .meet__facts li { display: flex; align-items: center; gap: 16px; }
 
 /* ---------- Who it's for ---------- */
-.who { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.who { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
 .who__item {
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  gap: 40px;
-  min-height: 200px;
-  padding: 24px;
+  padding: 8px;
   border-radius: var(--radius-lg);
   background: var(--color-bg-subtle);
 }
-.who__item div { display: flex; flex-direction: column; gap: 6px; }
+.who__photo { aspect-ratio: 16 / 10; border-radius: var(--radius-md); }
+.who__text { display: flex; flex-direction: column; gap: 6px; padding: 20px 16px 16px; }
+.who__asks { margin-top: 6px; }
+/* page.tsx picks the columns and tall cards from the card count, so every row is full */
+@media (min-width: 1200px) {
+  .who--3 { grid-template-columns: repeat(3, 1fr); }
+  .who--4 { grid-template-columns: repeat(4, 1fr); }
+  .who__item--tall { grid-row: span 2; }
+  .who__item--tall .who__photo { flex: 1; aspect-ratio: auto; }
+}
+/* Two columns: the first card goes tall only when the count is odd */
+@media (min-width: 768px) and (max-width: 1199px) {
+  .who__item:first-child:nth-last-child(odd) { grid-row: span 2; }
+  .who__item:first-child:nth-last-child(odd) .who__photo { flex: 1; aspect-ratio: auto; }
+}
 
 /* ---------- Product flow ---------- */
 .flow { --flow-head: 56px; display: flex; flex-direction: column; gap: 16px; }
@@ -1346,7 +1354,6 @@ html[data-theme="dark"] .screen--phone .screen__glass { box-shadow: 0 0 0 1px va
 @media (max-width: 1023px) {
   .split-head { grid-template-columns: 1fr; }
   .meet { grid-template-columns: 1fr; gap: 24px; }
-  .who { grid-template-columns: 1fr 1fr; }
   .flow__body { grid-template-columns: 1fr; gap: 24px; }
   .dash__grid { grid-template-columns: 1fr; }
   .dash__side { position: static; display: grid; grid-template-columns: 200px 1fr; grid-template-rows: 1fr 1fr; column-gap: 24px; align-items: start; }
@@ -1363,7 +1370,9 @@ html[data-theme="dark"] .screen--phone .screen__glass { box-shadow: 0 0 0 1px va
 /* ---------- Showcase: mobile ---------- */
 @media (max-width: 767px) {
   .who { grid-template-columns: 1fr; }
-  .who__item { min-height: 0; gap: 24px; padding: 20px; }
+  .who__item { display: grid; grid-template-columns: 112px 1fr; } /* photo beside the text, so the list stays short */
+  .who__photo { aspect-ratio: auto; }
+  .who__text { justify-content: center; gap: 4px; padding: 12px 8px 12px 16px; }
   .flow__step { padding: 0 16px 16px; }
   .flow__stage { padding: 24px 16px; }
   .dash__grid { grid-template-columns: 1fr; }
