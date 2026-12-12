@@ -5,7 +5,6 @@ import { Header } from "@/components/Header";
 import { Icon } from "@/components/Icon";
 import { PillLink } from "@/components/Pill";
 import { PricingCards } from "@/components/PricingCards";
-import { Testimonial } from "@/components/Testimonial";
 import Link from "next/link";
 
 export const metadata: Metadata = {
@@ -108,8 +107,6 @@ export default function Pricing() {
           <p className="t-caption compare__note">Prices and plan contents are placeholders until pricing is confirmed.</p>
         </div>
       </section>
-
-      <Testimonial />
 
       <Faq
         id="billing"

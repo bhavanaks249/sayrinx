@@ -13,6 +13,7 @@ export default function Signup() {
       prompt="Have an account?"
       switchTo={{ href: "/login", label: "Log in" }}
       brief="Owner at work in their own space, mid-moment. Keep the larger side calm."
+      card={{ title: "Live in minutes", body: "Add your site, paste one line of code, then fine-tune any time." }}
     >
       <SignupForm />
     </AuthShell>

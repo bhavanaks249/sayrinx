@@ -373,7 +373,8 @@ a {
 
 /* ---------- Notches ----------
    A corner notch is a ground-coloured bite holding a real control.
-   Ears are 20px quarter-circles so the panel edge curves into the bite. */
+   Ears are 20px quarter-circles so the panel edge curves into the bite. Every piece overlaps its neighbour and
+   the panel edge by 1px, so no hairline shows between them at fractional positions. */
 .notch {
   position: absolute;
   z-index: 1;
@@ -384,8 +385,8 @@ a {
 .notch::after {
   content: "";
   position: absolute;
-  width: var(--radius-lg);
-  height: var(--radius-lg);
+  width: calc(var(--radius-lg) + 1px);
+  height: calc(var(--radius-lg) + 1px);
   pointer-events: none;
 }
 .notch--bl {
@@ -393,9 +394,10 @@ a {
   left: 0;
   bottom: 0;
   border-top-right-radius: calc(var(--notch-r, 22px) + var(--space-notch-gap));
+  box-shadow: -1px 1px 0 var(--ground);
 }
-.notch--bl::before { left: 0; bottom: 100%; background: radial-gradient(circle at 100% 0, transparent 19.5px, var(--ground) 20px); }
-.notch--bl::after { left: 100%; bottom: 0; background: radial-gradient(circle at 100% 0, transparent 19.5px, var(--ground) 20px); }
+.notch--bl::before { left: -1px; bottom: calc(100% - 1px); background: radial-gradient(circle at 100% 0, transparent 19.75px, var(--ground) 20.25px); }
+.notch--bl::after { left: calc(100% - 1px); bottom: -1px; background: radial-gradient(circle at 100% 0, transparent 19.75px, var(--ground) 20.25px); }
 .notch--pill { --notch-r: 26px; }
 /* The bite covers the host's corner; a rounded clip there would cut the control (component-language-v2 "The notch"). */
 [class]:has(> .notch--bl) { border-bottom-left-radius: 0; } /* hero pill notch; cards use .notched (marketing.css) */
@@ -421,15 +423,15 @@ a {
 .tab::after {
   content: "";
   position: absolute;
-  width: var(--radius-lg);
-  height: var(--radius-lg);
+  width: calc(var(--radius-lg) + 1px);
+  height: calc(var(--radius-lg) + 1px);
 }
-.tab--bottom { bottom: 0; border-radius: var(--radius-lg) var(--radius-lg) 0 0; }
-.tab--bottom::before { right: 100%; bottom: 0; background: radial-gradient(circle at 0 0, transparent 19.5px, var(--ground) 20px); }
-.tab--bottom::after { left: 100%; bottom: 0; background: radial-gradient(circle at 100% 0, transparent 19.5px, var(--ground) 20px); }
-.tab--top { top: 0; left: 64px; border-radius: 0 0 var(--radius-lg) var(--radius-lg); }
-.tab--top::before { right: 100%; top: 0; background: radial-gradient(circle at 0 100%, transparent 19.5px, var(--ground) 20px); }
-.tab--top::after { left: 100%; top: 0; background: radial-gradient(circle at 100% 100%, transparent 19.5px, var(--ground) 20px); }
+.tab--bottom { bottom: 0; border-radius: var(--radius-lg) var(--radius-lg) 0 0; box-shadow: 0 1px 0 var(--ground); }
+.tab--bottom::before { right: calc(100% - 1px); bottom: -1px; background: radial-gradient(circle at 0 0, transparent 19.75px, var(--ground) 20.25px); }
+.tab--bottom::after { left: calc(100% - 1px); bottom: -1px; background: radial-gradient(circle at 100% 0, transparent 19.75px, var(--ground) 20.25px); }
+.tab--top { top: 0; left: 64px; border-radius: 0 0 var(--radius-lg) var(--radius-lg); box-shadow: 0 -1px 0 var(--ground); }
+.tab--top::before { right: calc(100% - 1px); top: -1px; background: radial-gradient(circle at 0 100%, transparent 19.75px, var(--ground) 20.25px); }
+.tab--top::after { left: calc(100% - 1px); top: -1px; background: radial-gradient(circle at 100% 100%, transparent 19.75px, var(--ground) 20.25px); }
 a.tab:focus-visible { box-shadow: inset 0 0 0 3px var(--color-border-focus); }
 
 /* ---------- Wave disc (components/WaveDisc.tsx) ----------

@@ -13,7 +13,7 @@ export const metadata: Metadata = {
   title: { default: "Sayrinx · Answers for every visitor", template: "%s · Sayrinx" },
   description:
     "Sayrinx learns your business from your site and docs, then answers visitors in seconds and hands the tricky ones to your team.",
-  // Preview build: placeholder prices, quotes and draft legal pages. Remove at launch.
+  // Preview build: placeholder prices, photos and draft legal pages. Remove at launch.
   robots: { index: false, follow: false },
 };
 
@@ -35,7 +35,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body>
         {children}
         <div className="intro-splash" aria-hidden="true">
-          <WaveDisc />
+          <WaveDisc logo />
         </div>
         <Script id="prefs" strategy="beforeInteractive">{PREFS}</Script>
       </body>

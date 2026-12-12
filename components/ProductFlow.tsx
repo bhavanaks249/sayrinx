@@ -1,7 +1,4 @@
-"use client";
-
 import type { StaticImageData } from "next/image";
-import { useRef, useState, type KeyboardEvent } from "react";
 import conversations from "@/assets/screens/conversations.png";
 import knowledge from "@/assets/screens/knowledge.png";
 import { AgentStar } from "./AgentMark";
@@ -11,21 +8,20 @@ import { Pattern } from "./Pattern";
 import { ScreenFrame } from "./ScreenFrame";
 
 type Step = {
-  key: string;
-  tab: string;
+  id: string;
+  name: string;
   line: string;
   title: string;
   points: { icon: IconName; title: string; body: string }[];
   /** A dashboard screen, or omit to show the chat widget. */
   screen?: StaticImageData;
   alt?: string;
-  agent?: boolean; // the agent acts in this step: show the star
 };
 
 const steps: Step[] = [
   {
-    key: "learn",
-    tab: "Learn",
+    id: "learn",
+    name: "Learn",
     line: "It reads what you already wrote",
     title: "Point Sayrinx at your site and documents",
     points: [
@@ -35,11 +31,10 @@ const steps: Step[] = [
     ],
     screen: knowledge,
     alt: "Knowledge screen: 12 sources and 348 pages learned, 94% of answers with a source, and a list of questions without an answer.",
-    agent: true,
   },
   {
-    key: "answer",
-    tab: "Answer",
+    id: "answer",
+    name: "Answer",
     line: "It replies to visitors in seconds",
     title: "Visitors get an answer, not a wait",
     points: [
@@ -47,11 +42,10 @@ const steps: Step[] = [
       { icon: "link", title: "Shows its source", body: "Every answer links the page it came from." },
       { icon: "shield", title: "Answers, doesn’t act", body: "It can’t book, cancel or change orders. It passes those to your team." },
     ],
-    agent: true,
   },
   {
-    key: "handoff",
-    tab: "Hand off",
+    id: "hand-off",
+    name: "Hand off",
     line: "It knows when to step aside",
     title: "Hard questions go to a person, with the whole story",
     points: [
@@ -61,90 +55,48 @@ const steps: Step[] = [
     ],
     screen: conversations,
     alt: "Conversations screen: Sayrinx was unsure whether an order address can change after shipping, so it handed the chat to the team. A Take over button waits at the bottom.",
-    agent: true,
   },
 ];
 
-/** Product flow as tabs: arrow keys move between steps, each step shows a real screen. */
+/** Product flow: every step is on the page, so nothing waits for a click. On desktop the cards stack like
+    folders as you scroll, and the name of each earlier step stays in view (design/agent-mark-and-showcase.md). */
 export function ProductFlow() {
-  const [active, setActive] = useState(0);
-  const tabs = useRef<(HTMLButtonElement | null)[]>([]);
-
-  function onKey(e: KeyboardEvent) {
-    const last = steps.length - 1;
-    const next =
-      e.key === "ArrowDown" || e.key === "ArrowRight" ? (active === last ? 0 : active + 1)
-      : e.key === "ArrowUp" || e.key === "ArrowLeft" ? (active === 0 ? last : active - 1)
-      : e.key === "Home" ? 0
-      : e.key === "End" ? last
-      : null;
-    if (next === null) return;
-    e.preventDefault();
-    setActive(next);
-    tabs.current[next]?.focus();
-  }
-
   return (
-    <div className="flow">
-      <div className="flow__tabs" role="tablist" aria-label="How Sayrinx works" onKeyDown={onKey}>
-        {steps.map((s, i) => (
-          <button
-            key={s.key}
-            ref={(el) => {
-              tabs.current[i] = el;
-            }}
-            id={`flow-tab-${s.key}`}
-            role="tab"
-            type="button"
-            className="flow__tab"
-            aria-selected={i === active}
-            aria-controls={`flow-panel-${s.key}`}
-            tabIndex={i === active ? 0 : -1}
-            onClick={() => setActive(i)}
-          >
-            <span className="flow__tab-text">
-              <span className="t-label-lg">{s.tab}</span>
-              <span className="t-body-sm flow__line">{s.line}</span>
-            </span>
-          </button>
-        ))}
-      </div>
-
-      {steps.map((s, i) => (
-        <div
-          key={s.key}
-          id={`flow-panel-${s.key}`}
-          role="tabpanel"
-          aria-labelledby={`flow-tab-${s.key}`}
-          className="flow__panel"
-          hidden={i !== active}
-        >
-          <div className="flow__copy">
-            <h3 className="t-h3">
-              {s.agent && <AgentStar size={22} className="accent" />} {s.title}
-            </h3>
-            <ul className="flow__points list-reset">
-              {s.points.map((p) => (
-                <li key={p.title} className="flow__point">
-                  <Icon name={p.icon} />
-                  <div>
-                    <p className="t-label-lg">{p.title}</p>
-                    <p className="t-body-sm flow__point-body">{p.body}</p>
-                  </div>
-                </li>
-              ))}
-            </ul>
-          </div>
-          {s.screen ? (
-            <ScreenFrame src={s.screen} alt={s.alt ?? ""} caption="Sample screen. Names and figures are examples." />
-          ) : (
-            <div className="flow__stage">
-              <Pattern kind="faceted" />
-              <ChatWidget />
+    <ol className="flow list-reset">
+      {steps.map((s) => (
+        <li key={s.id} id={s.id} className="flow__step">
+          <p className="flow__head">
+            <span className="t-label-lg">{s.name}</span>
+            <span className="t-body-sm flow__line">{s.line}</span>
+          </p>
+          <div className="flow__body">
+            <div className="flow__copy">
+              <h3 className="t-h3">
+                <AgentStar size={22} className="accent" /> {s.title}
+              </h3>
+              <ul className="flow__points list-reset">
+                {s.points.map((p) => (
+                  <li key={p.title} className="flow__point">
+                    <Icon name={p.icon} />
+                    <div>
+                      <p className="t-label-lg">{p.title}</p>
+                      <p className="t-body-sm flow__point-body">{p.body}</p>
+                    </div>
+                  </li>
+                ))}
+              </ul>
             </div>
-          )}
-        </div>
+            {s.screen ? (
+              <ScreenFrame src={s.screen} alt={s.alt ?? ""} caption="Sample screen. Names and figures are examples." />
+            ) : (
+              <div className="flow__stage">
+                <Pattern kind="faceted" />
+                <ChatWidget />
+              </div>
+            )}
+          </div>
+        </li>
       ))}
-    </div>
+    </ol>
   );
 }

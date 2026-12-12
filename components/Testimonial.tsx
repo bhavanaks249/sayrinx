@@ -6,7 +6,7 @@ import { PhotoPlaceholder } from "./PhotoPlaceholder";
 
 type Quote = { text: string; name: string; role: string };
 
-// Placeholder quotes until real ones (word for word, with permission) exist.
+// Not on any page: add it back to the home and pricing pages once these are real quotes (word for word, with permission).
 const quotes: Quote[] = Array.from({ length: 5 }, (_, i) => ({
   text: "Replace with a real customer quote, word for word, with their permission. Two or three lines at most.",
   name: `Customer name ${i + 1}`,

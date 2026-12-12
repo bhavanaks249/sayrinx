@@ -97,13 +97,20 @@ export function HonestSnippet() {
   return (
     <div className="snip" aria-hidden="true">
       <p className="bubble bubble--bot t-body-sm">Let me check with the team, so you get the right answer.</p>
-      <div className="snip__confidence t-caption">
-        <span>Confidence</span>
-        <span className="snip__meter">
-          <span className="snip__meter-fill" style={{ width: "38%" }} />
-          <span className="snip__meter-line" style={{ left: "70%" }} />
-        </span>
-      </div>
+      <ConfidenceMeter />
+    </div>
+  );
+}
+
+/** How sure Sayrinx is (the fill) against the level you set (the orange line). */
+export function ConfidenceMeter() {
+  return (
+    <div className="snip__confidence t-caption">
+      <span>Confidence</span>
+      <span className="snip__meter">
+        <span className="snip__meter-fill" style={{ width: "38%" }} />
+        <span className="snip__meter-line" style={{ left: "70%" }} />
+      </span>
     </div>
   );
 }

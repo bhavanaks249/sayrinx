@@ -6,7 +6,7 @@ import overviewMobile from "@/assets/screens/overview-mobile.png";
 import { AgentStar, AgentTile } from "@/components/AgentMark";
 import { Hotspot } from "@/components/Hotspot";
 import { ProductFlow } from "@/components/ProductFlow";
-import { ChatSnippet, DayDial } from "@/components/Snippets";
+import { ChatSnippet, ConfidenceMeter, DayDial } from "@/components/Snippets";
 import { ScreenFrame } from "@/components/ScreenFrame";
 import { CtaPanel } from "@/components/CtaPanel";
 import { Faq } from "@/components/Faq";
@@ -18,12 +18,11 @@ import { FeatherBand, Pattern } from "@/components/Pattern";
 import { PhotoPlaceholder } from "@/components/PhotoPlaceholder";
 import { PillLink } from "@/components/Pill";
 import { PricingCards } from "@/components/PricingCards";
-import { Testimonial } from "@/components/Testimonial";
 
 const steps = [
-  { title: "Add your site", body: "Paste your site address and upload your docs. Sayrinx reads them in minutes.", time: "About 10 minutes", icon: "globe" as const },
-  { title: "Check the answers", body: "Ask it the questions your visitors ask. Fix anything it gets wrong.", time: "About an hour", icon: "check" as const },
-  { title: "Go live", body: "Add one line of code to your site. Sayrinx starts answering straight away.", time: "About 5 minutes", icon: "check" as const },
+  { title: "Add your site", body: "Paste your site address or upload a document. Sayrinx reads it for you.", icon: "globe" as const },
+  { title: "Paste one line of code", body: "Add it to your site and Sayrinx starts answering straight away.", icon: "pen" as const },
+  { title: "Fine-tune any time", body: "Check its answers and add more sources whenever you like.", icon: "settings" as const },
 ];
 
 const facts: { icon: IconName; title: string; body: string }[] = [
@@ -209,7 +208,7 @@ export default function Home() {
             </div>
           </article>
 
-          <NotchCard corner="tr" href="#how-it-works" label="Hands off to your team" className="card--media on-dark">
+          <NotchCard corner="tr" href="#hand-off" label="Hands off to your team" className="card--media on-dark">
             <Pattern kind="faceted" />
             <div className="glass">
               <h3 className="t-h5">Hands off to your team</h3>
@@ -219,7 +218,7 @@ export default function Home() {
         </div>
 
         <div className="bento bento--row2">
-          <NotchCard corner="br" href="#how-it-works" label="Learns your business" className="card--dark on-dark">
+          <NotchCard corner="br" href="#learn" label="Learns your business" className="card--dark on-dark">
             <div className="shot" aria-hidden="true">
               <Image src={knowledgeSources} alt="" placeholder="blur" sizes="(max-width: 1023px) 100vw, 640px" />
             </div>
@@ -229,21 +228,18 @@ export default function Home() {
             </div>
           </NotchCard>
 
-          <figure className="card card--light card--quote">
-            <PhotoPlaceholder tone="warm" brief="Customer photo" className="card--quote__photo" />
-            <div>
-              <span className="quote-mark" aria-hidden="true">
-                “
-              </span>
-              <blockquote className="t-body-lg">
-                <p>Replace with a real customer quote, word for word, with their permission.</p>
-              </blockquote>
-              <figcaption>
-                <cite className="t-label-md">Customer name</cite>
-                <span className="t-caption muted">Role, Company</span>
-              </figcaption>
+          <article className="card card--light card--split">
+            <div className="card--split__art" aria-hidden="true">
+              <AgentStar size={72} />
+              <ConfidenceMeter />
             </div>
-          </figure>
+            <div>
+              <h3 className="t-h4">You decide how sure is sure</h3>
+              <p className="t-body-lg muted">
+                Sayrinx checks its confidence before every reply. Below the level you set, it passes the chat to your team instead of guessing.
+              </p>
+            </div>
+          </article>
         </div>
       </section>
 
@@ -254,7 +250,7 @@ export default function Home() {
             <h2 id="flow-title" className="t-h1">
               How Sayrinx works <span className="tt-second">from question to resolved</span>
             </h2>
-            <p className="t-body-lg muted">Three parts, one agent. Pick a step to see the real screen.</p>
+            <p className="t-body-lg muted">Three parts, one agent. See each one at work.</p>
           </header>
           <ProductFlow />
         </div>
@@ -284,7 +280,7 @@ export default function Home() {
                 {dashNotes.map((n) => (
                   <li key={n.title}>
                     <span className="hotspot__dot dash__dot" aria-hidden="true">
-                      <Icon name="info" />
+                      <Icon name="plus" />
                     </span>
                     <div>
                       <h3 className="t-h5">{n.title}</h3>
@@ -385,9 +381,9 @@ export default function Home() {
         <div className="container">
           <header className="steps__head">
             <h2 id="steps-title" className="t-display-lg">
-              Live in an afternoon <span className="tt-second">no developer needed</span>
+              Live in minutes <span className="tt-second">no developer needed</span>
             </h2>
-            <p className="muted">Three steps, about two hours in all.</p>
+            <p className="muted">Two steps to go live, one to make it better.</p>
           </header>
           <ol className="steps__list list-reset">
             {steps.map((s, i) => (
@@ -400,16 +396,11 @@ export default function Home() {
                   {s.title}
                 </h3>
                 <p className="t-body-sm muted">{s.body}</p>
-                <p className="step__time t-caption muted">
-                  <Icon name="clock" size={16} /> {s.time}
-                </p>
               </li>
             ))}
           </ol>
         </div>
       </section>
-
-      <Testimonial />
 
       {/* Pricing */}
       <section className="pricing-teaser" aria-labelledby="pricing-title">

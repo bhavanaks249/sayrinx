@@ -7,7 +7,7 @@ import { PillLink } from "./Pill";
 /** Closing call to action: edge tab, display headline with the actions beside it, then the pattern full-bleed below. */
 export function CtaPanel({
   pattern,
-  body = "Set up in an afternoon. Free for 14 days, no card needed.",
+  body = "Live in minutes. Free for 14 days, no card needed.",
   title = (
     <>
       Give every visitor <span className="accent">an answer.</span>

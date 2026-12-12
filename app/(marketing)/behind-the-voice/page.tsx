@@ -199,7 +199,7 @@ export default function BehindTheVoice() {
 
       <CtaPanel
         pattern="lenticular"
-        body="Set up in an afternoon and try it free for 14 days."
+        body="Go live in minutes and try it free for 14 days."
         title={
           <>
             Give your site <br />

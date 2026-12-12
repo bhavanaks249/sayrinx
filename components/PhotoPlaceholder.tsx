@@ -7,7 +7,7 @@ export function PhotoPlaceholder({
   className,
 }: {
   brief: string;
-  tone?: "light" | "dark" | "warm";
+  tone?: "light" | "dark";
   className?: string;
 }) {
   return (
